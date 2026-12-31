@@ -55,6 +55,8 @@ button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px
 @keyframes rise{20%{opacity:.9}to{transform:translateY(-110px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
 button b{font-weight:600}
+nav{display:flex;gap:4px}nav button{text-align:center;padding:8px 2px;font-size:12px}
+button[aria-current]{background:var(--ink);color:var(--bg)}
 .party{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000b;color:#fff;text-align:center;padding:20px;cursor:pointer}
 .party h2{font-size:42px;color:#ffd54a;animation:zoom .7s cubic-bezier(.2,1.8,.4,1)}
 .party .cup{font-size:90px;animation:zoom 1s cubic-bezier(.2,1.8,.4,1)}
@@ -107,15 +109,15 @@ s.$=Math.max(0,s.$+r[0]*base());s.h=cl(s.h+r[1]);s.m=cl(s.m+r[2]);s.f=cl(s.f+r[3
 const TR=[["Вас избили в тёмном переулке.",45,0],["Отравили на банкете!",55,0],["Партнёр переписал всё на себя.",15,1],["Компромат в новостях!",10,2],["Крупная облава: вас арестовали.",30,2],["Предательство века: у вас отнимают всё!",25,9]];
 const PAY=200000;
 function trap(pay){const t=TR[s.trap];if(pay){if(s.$<PAY)return;s.$-=PAY;s.msg="Вы откупились и остались при своём."}
-else{s.h=cl(s.h-t[1]);s.m=cl(s.m-25);if(t[2]&&s.l){s.l=Math.max(0,s.l-t[2]);s.p=0;s.q=0;s.a=0}
-if(t[2]==9){s.$=0;s.d=1;s.td=0;s.rd=0;s.q=0;s.a=0;s.msg="Вы потеряли всё. Снова коробка под мостом, игра начинается заново."}else s.msg="Подстава удалась. Придётся подниматься."}
+else{s.h=cl(s.h-(s.dog&&s.trap==0?t[1]/2:t[1]));s.m=cl(s.m-25);if(t[2]&&s.l){s.l=Math.max(0,s.l-t[2]);s.p=0;s.q=0;s.a=0}
+if(t[2]==9){s.$=0;s.d=1;s.dog=false;s.log=[];s.td=0;s.rd=0;s.q=0;s.a=0;s.msg="Вы потеряли всё. Снова коробка под мостом, игра начинается заново."}else s.msg="Подстава удалась. Придётся подниматься."}
 s.trap=null;draw()}
 function act(i){const x=acts()[i];if(s.$<x[2])return;let[, ,c,inc,h,m,f,a,msg]=x;
 if(i==1){if(Math.random()<.5){inc=base()*3;a=8;msg="Афера удалась!"}else{h=-25;m=-20;msg="Вас раскусили и побили."}}
-s.$+=inc-c;s.h+=h;s.m+=m;s.f+=f;s.a+=a;s.d++;
+if(s.dog){m+=3;f-=2}s.$+=inc*INC()-c;s.h+=h;s.m+=m;s.f+=f;s.a+=a;s.d++;
 if(Math.random()<.18){const e=EV[Math.random()*EV.length|0];s.$=Math.max(0,s.$+e[1]*base()*.6);s.h+=e[2];s.m+=e[3];s.f+=e[4];msg+=" "+e[0]}
-if(s.d-(s.rd||0)>5&&Math.random()<.12&&s.l<L.length-1){s.rd=s.d;const r=rent();if(s.$>=r){s.$-=r;msg+=" Расходы оплачены: "+fmt(r)+"."}else{s.$=0;s.m-=20;if(s.l){s.l--;s.p=0;s.a=0;s.q=0;msg+=" Нечем платить! Вы скатились на ступень ниже."}else{s.h-=15;msg+=" Нечем платить! Вас выгнали из-под моста."}}}
-if(s.l<L.length-1&&s.d-(s.td||0)>8&&Math.random()<.08){s.td=s.d;let k=Math.random()*TR.length|0;if(!s.l&&TR[k][2])k&=1;s.trap=k}
+if(s.d-(s.rd||0)>5&&Math.random()<.12*K()&&s.l<L.length-1){s.rd=s.d;const r=rent();if(s.$>=r){s.$-=r;msg+=" Расходы оплачены: "+fmt(r)+"."}else{s.$=0;s.m-=20;if(s.l){s.l--;s.p=0;s.a=0;s.q=0;msg+=" Нечем платить! Вы скатились на ступень ниже."}else{s.h-=15;msg+=" Нечем платить! Вас выгнали из-под моста."}}}
+if(s.l<L.length-1&&s.d-(s.td||0)>8&&Math.random()<.08*K()){s.td=s.d;let k=Math.random()*TR.length|0;if(!s.l&&TR[k][2])k&=1;s.trap=k}
 if(Math.random()<.1)s.ev=Math.random()*CH.length|0;
 if(s.f<=0){s.h-=15;msg+=" Голод подтачивает здоровье!"}if(s.m<=0){s.h-=10;msg+=" Тоска губит вас!"}
 s.h=cl(s.h);s.m=cl(s.m);s.f=cl(s.f);s.msg=msg;draw()}
@@ -129,7 +131,7 @@ else d.innerHTML=`${ICONS[s.l*2+s.q-1]} <b>Достижение!</b><br>${t}`;
 document.body.appendChild(d);setTimeout(()=>d.remove(),big?5000:2500)}
 function step(){const c=base()*3,q=s.q||0;if(q>1||s.$<c||s.a<40)return;s.$-=c;s.a=0;s.q=q+1;s.m=cl(s.m+15);s.msg="Достижение: "+Q[s.l][q]+"! 🏅";draw();party(Q[s.l][q])}
 function up(p){const need=base()*6;if((s.q||0)<2||s.$<need||s.a<60)return;s.q=0;s.$-=need;s.a=0;s.l++;s.p=p;s.m=cl(s.m+25);s.msg="Новый статус: "+L[s.l][p][0]+"!";draw();party(L[s.l][p][0],true)}
-function reset(){s=fresh();draw()}
+function reset(){const df=s.df;s=fresh();s.df=df;tab=0;draw()}
 const bar=(n,v,c)=>`${n}: ${Math.round(v)}<div class="bar"><i style="width:${v}%;background:var(--${c})"></i></div>`;
 // возраст растёт с каждой ступенью и каждые 10 дней
 const age=()=>18+s.l*7+Math.floor((s.d-1)/10);
@@ -164,7 +166,7 @@ ${l==0?`<path d="M81 108h15v14H81zM106 122h13v10h-13z" fill="#b59564"/>`+P("M88 
 ${l==0||a>=50?`<path d="M78 58Q79 ${a>=60?108:89} 100 ${a>=60?106:88}T122 58Q111 66 100 57Q89 66 78 58Z" fill="${hair}"/>`:""}
 <g class="blink">${eye(91)}${eye(109)}</g>${P(sad?"M85 45L96 41M104 41L115 45":"M85 42Q91 39 96 43M104 43Q109 39 115 42",a<60?"#3a2412":"#ddd",2.5)}
 ${P("M100 52l-3 7h5","#b9805a",2)}${P(mouth,"#8a2b2b",3)}${happy?E(83,60,5,3,"#e8707099")+E(117,60,5,3,"#e8707099"):""}
-${l==6?`<path d="M78 29V5l11 11 11-15 11 15 11-11v24Z" fill="#ffd54a" stroke="#8a6500" stroke-width="2"/>`+E(100,22,3,4,"#d21f3c")+E(87,23,2,3,"#2a6fdb")+E(113,23,2,3,"#2a6fdb"):""}</g></g>${fx}${badges()}</svg>`}
+${l==6?`<path d="M78 29V5l11 11 11-15 11 15 11-11v24Z" fill="#ffd54a" stroke="#8a6500" stroke-width="2"/>`+E(100,22,3,4,"#d21f3c")+E(87,23,2,3,"#2a6fdb")+E(113,23,2,3,"#2a6fdb"):""}</g></g>${dogSvg()}${fx}${badges()}</svg>`}
 // значки всех полученных достижений; последнее крупно показывается в углу
 const ICONS=["🧥","♨️","🪪","🛏️","👔","🧑‍💼","🚘","🤝","⚖️","👥","🏝️","🕊️"];
 function badges(){const n=Math.min(ICONS.length,s.l*2+(s.q||0));if(!n)return"";
@@ -173,19 +175,50 @@ if(s.q)o+=`<g class="pop"><circle cx="27" cy="45" r="19" fill="#fff" stroke="#ff
 return o}
 // пока игрока нет: голод, тоска, потеря авторитета и статуса
 function idle(){const now=Date.now(),h=Math.max(0,(now-(s.t||now))/36e5);s.t=now;if(!h||s.h<=0)return;
-const starve=Math.max(0,h-s.f/4);s.f=cl(s.f-h*4);s.m=cl(s.m-h*2);s.a=Math.max(0,Math.round(s.a-h*1.5));s.h=cl(s.h-starve*3);
-s.away=(s.away||0)+h;let down=0;while(s.away>=24){s.away-=24;if(s.l){s.l--;s.p=0;s.q=0;down++}}
+const x=h*K();const starve=Math.max(0,x-s.f/4);s.f=cl(s.f-x*4);s.m=cl(s.m-x*2);s.a=Math.max(0,Math.round(s.a-x*1.5));s.h=cl(s.h-starve*3);
+s.away=(s.away||0)+x;let down=0;while(s.away>=24){s.away-=24;if(s.l){s.l--;s.p=0;s.q=0;down++}}
 if(h>=1)s.msg="Вас не было "+Math.floor(h)+" ч. "+(s.h<=0?"Герой умер от голода.":"Герой проголодался и заскучал, авторитет упал."+(down?" Деградация: минус ступеней "+down+".":""))}
-function draw(){s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}
+// пёс: берётся один раз, каждый ход +3 настроения и −2 сытости
+function dog(){const c=base();if(s.dog||s.$<c)return;s.$-=c;s.dog=true;s.m=cl(s.m+20);s.msg="Теперь у вас есть пёс Шарик. 🐕";draw()}
+const dogSvg=()=>s.dog?'<g class="pop"><text x="22" y="178" font-size="34">🐕</text></g>':"";
+function note(){s.log=s.log||[];if(!s.log.length||s.log[0][0]!=s.d||s.log[0][1]!=s.msg)s.log.unshift([s.d,s.msg]);s.log.length=Math.min(s.log.length,40)}
+const diary=()=>`<div class="c"><h2>Дневник героя</h2>${s.log.map(e=>`<p><b>День ${e[0]}.</b> ${e[1]}</p>`).join("")}</div>`;
+// инструкция: у новичка раскрыта и стоит сверху
+const rules=()=>`<div class="c"><h2>Как играть</h2>
+<p><b>Цель:</b> пройти путь от бомжа до владыки мира.</p>
+<p><b>Шкалы:</b> здоровье, настроение и сытость. Пустая сытость или настроение бьют по здоровью. Здоровье 0 — конец игры.</p>
+<p><b>Рост:</b> работа даёт деньги и авторитет. Получите два достижения, затем выберите, кем стать.</p>
+<p><b>Опасности:</b> внезапные расходы и подставы могут сбросить вниз. От подставы можно откупиться за 200 000 ₽.</p>
+<p><b>Не пропадайте:</b> без вас герой голодает, скучает, теряет статус и может умереть.</p></div>`;
+function hint(){const q=s.q||0,c=base()*(q<2?3:6),a=q<2?40:60;
+if(s.trap!=null||s.ev!=null)return"Сначала сделайте выбор ниже.";
+if(s.h<35)return"Здоровье на исходе: поспите или подлечитесь.";
+if(s.f<35)return"Герой голоден: поешьте. Если нет денег, есть мусорка.";
+if(s.m<35)return"Тоска: отдохните с друзьями или поспите.";
+if(s.l==L.length-1)return"Вы на вершине. Можно начать другим путём.";
+if(s.a<a)return"Нужен авторитет: работайте или займитесь саморазвитием.";
+if(s.$<c)return"Копите деньги: нужно "+fmt(c)+". Оставьте запас на расходы.";
+return q<2?"Можно получить достижение!":"Пора на повышение: выберите, кем стать."}
+// меню и сложность: множитель опасностей и дохода
+let tab=s.d==1?2:0,sure=false;
+const DF=[["Лёгкая",.5,1.3,"реже беды, доход выше"],["Обычная",1,1,"как задумано"],["Жёсткая",1.7,.8,"чаще беды, доход ниже"]];
+const diff=()=>DF[s.df==null?1:s.df],K=()=>diff()[1],INC=()=>diff()[2];
+function go(i){tab=i;sure=false;draw();scrollTo(0,0)}
+function level(i){s.df=i;draw()}
+function wipe(){if(!sure){sure=true;draw();return}sure=false;reset()}
+const settings=()=>`<div class="c"><h2>Сложность</h2>${DF.map((d,i)=>`<button ${diff()==d?'aria-current="page"':""} onclick="level(${i})"><b>${d[0]}</b><small>${d[3]}</small></button>`).join("")}</div><button onclick="wipe()"><b>${sure?"Точно? Нажмите ещё раз, прогресс пропадёт":"Начать игру заново"}</b></button>`;
+function draw(){note();s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}
 const need=base()*6,q=s.q||0,top=s.l==L.length-1;
-let o=`<div class="c"><h2 style="margin:0 0 8px">${L[s.l][s.p][0]}</h2>${hero()}<div style="text-align:center;margin-bottom:8px"><b>Возраст: ${age()}</b></div>${bar("❤️ Здоровье",s.h,"red")}${bar("🙂 Настроение",s.m,"blue")}${bar("🍞 Голод (сытость)",s.f,"green")}<b>${fmt(s.$)}</b>, день ${s.d}, авторитет ${s.a}${s.l<L.length-1?`<div>Расходы ${fmt(rent())} могут нагрянуть внезапно</div>`:""}</div><div class="c" aria-live="polite">${s.msg}</div>`;
+let o=`<div class="c"><h2 style="margin:0 0 8px">${L[s.l][s.p][0]}</h2>${hero()}<div style="text-align:center;margin-bottom:8px"><b>Возраст: ${age()}</b></div>${bar("❤️ Здоровье",s.h,"red")}${bar("🙂 Настроение",s.m,"blue")}${bar("🍞 Голод (сытость)",s.f,"green")}<b>${fmt(s.$)}</b>, день ${s.d}, авторитет ${s.a}${s.l<L.length-1?`<div>Расходы ${fmt(rent())} могут нагрянуть внезапно</div>`:""}</div><div class="c" aria-live="polite">${s.msg}</div>${s.h>0?`<div class="c">💡 ${hint()}</div>`:""}`;
 if(s.h<=0)o+=`<h2>Игра окончена</h2><button onclick="reset()">Начать заново</button>`;
 else if(s.trap!=null){const t=TR[s.trap];o+=`<h2 style="color:var(--red)">⚠️ ${t[0]}</h2><button ${s.$<PAY?"disabled":""} onclick="trap(true)"><b>Заплатить ${fmt(PAY)} и остаться</b></button><button onclick="trap(false)"><b>Принять удар</b><small>Здоровье −${t[1]}${t[2]==9?", всё сначала":t[2]&&s.l?", уровней вниз: "+Math.min(t[2],s.l):""}</small></button>`}
 else if(s.ev!=null)o+=`<h2>${CH[s.ev][0]}</h2>`+CH[s.ev].slice(1).map((c,k)=>`<button onclick="choose(${k})"><b>${c[0]}</b></button>`).join("");
 else{if(top)o+=`<h2>Победа! Мир ваш за ${s.d} дней 👑</h2><button onclick="reset()">Пройти другим путём</button>`;
 else if(q<2){o+=`<h2>Достижение ${q+1} из 2</h2><button ${s.$<base()*3||s.a<40?"disabled":""} onclick="step()"><b>${Q[s.l][q]}</b><small>Нужно ${fmt(base()*3)} и 40 авторитета</small></button>`}else{o+=`<h2>Кем стать дальше</h2><div>Нужно ${fmt(need)} и 60 авторитета</div>`+L[s.l+1].map((j,i)=>`<button ${s.$<need||s.a<60?"disabled":""} onclick="up(${i})"><b>${j[0]}</b></button>`).join("")}
-o+=`<h2>Что делать</h2>`+acts().map((x,i)=>`<button ${s.$<x[2]?"disabled":""} onclick="act(${i})"><b>${x[0]}</b><small>${x[1]}${x[2]?", "+fmt(x[2]):""}${i==0?", +"+fmt(x[3]):""}</small></button>`).join("")+`<button onclick="reset()">Сбросить игру</button>`}
-document.getElementById("g").innerHTML=o}
+o+=`<h2>Что делать</h2>`+acts().map((x,i)=>`<button ${s.$<x[2]?"disabled":""} onclick="act(${i})"><b>${x[0]}</b><small>${x[1]}${x[2]?", "+fmt(x[2]):""}${i==0?", +"+fmt(x[3]):""}</small></button>`).join("")}
+if(s.h>0&&!s.dog)o+=`<button ${s.$<base()?"disabled":""} onclick="dog()"><b>🐕 Приютить пса</b><small>${fmt(base())}: настроение растёт, в драке защитит, но ест вашу еду</small></button>`;
+const nav=`<nav>${["🎮 Игра","📖 Дневник","❓ Правила","⚙️ Настройки"].map((n,i)=>`<button ${tab==i?'aria-current="page"':""} onclick="go(${i})">${n}</button>`).join("")}</nav>`;
+o=nav+(tab==1?diary():tab==2?rules()+`<button onclick="go(0)"><b>К игре</b></button>`:tab==3?settings():o);document.getElementById("g").innerHTML=o}
 idle();draw();
 document.addEventListener("visibilitychange",()=>{if(document.hidden){s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}}else{idle();draw()}});
 </script>
