@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дневники бомжа</title>
+<meta name="claude:search" content="Браузерная игра «Дневники бомжа» на русском: путь от бомжа до владыки мира. Игрок следит за здоровьем, настроением и голодом, зарабатывает и выбирает карьерную ветку. Оформление под картон и маркер.">
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#b98d5c;--card:#d9b383;--ink:#2b1d10;--btn:#efd5ad;--red:#b3261e;--blue:#1f4e8c;--green:#386b2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f170f;--card:#3a2b1b;--ink:#f3dfc0;--btn:#4d3a24;--red:#ff7b6e;--blue:#80b4ff;--green:#8fd077}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f170f;--card:#3a2b1b;--ink:#f3dfc0;--btn:#4d3a24;--red:#ff7b6e;--blue:#80b4ff;--green:#8fd077}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px}
+h1,h2{font-family:Neucha,cursive;font-weight:400;margin:4px 0;line-height:1.1}
+h1{font-size:38px;transform:rotate(-2deg)}h2{font-size:25px;margin-top:14px}
+.c{background:var(--card);border:3px solid var(--ink);border-radius:4px 14px 6px 12px;padding:12px;margin-top:10px}
+.bar{height:12px;border:2px solid var(--ink);margin:2px 0 8px}.bar i{display:block;height:100%}
+button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;background:var(--btn);color:var(--ink);border:2px solid var(--ink);border-radius:8px 4px 10px 5px;font:inherit;cursor:pointer}
+.hero{display:block;width:100%;max-width:340px;margin:auto}
+.hero *{transform-box:fill-box}
+.body{transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
+.arm{transform-origin:0 0;animation:wave 1s ease-in-out infinite alternate}
+.l1 .body,.l2 .body{animation:walk .7s ease-in-out infinite}
+.l3 .body,.l4 .body{animation:jump 1.3s ease-in-out infinite}
+.l5 .body{animation:jump 2.5s ease-in-out infinite}
+.l6 .body{animation:fly 3s ease-in-out infinite}
+.halo{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes sway{50%{transform:rotate(5deg)}}
+@keyframes wave{to{transform:rotate(-35deg)}}
+@keyframes walk{25%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(10px) rotate(4deg)}}
+@keyframes jump{50%{transform:translateY(-10px)}}
+@keyframes fly{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-22px)}}
+@keyframes glow{from{opacity:.2}to{opacity:.7}}
+.hero.sick .body{animation:shake .35s linear infinite}
+.hero.sad .body{animation:droop 3s ease-in-out infinite}
+.hero.sick.sad .body{animation:shake .6s linear infinite}
+.drop{animation:drop 1s linear infinite}
+.pop{animation:pop 1s ease-in-out infinite alternate}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes droop{50%{transform:translateY(5px) scaleY(.96)}}
+@keyframes drop{to{transform:translateY(22px);opacity:0}}
+@keyframes pop{to{transform:translateY(-7px)}}
+.hero{border:3px solid var(--ink);border-radius:12px}
+.breath{transform-origin:50% 100%;animation:breath 2.2s ease-in-out infinite}
+.blink{transform-origin:50% 50%;animation:blink 4s infinite}
+.head{transform-origin:50% 100%;animation:nod 4.4s ease-in-out infinite}
+.cape,.flag{transform-origin:50% 0;animation:breath 1.6s ease-in-out infinite}
+.tw{animation:glow 1.3s infinite alternate}
+.rise{opacity:0;animation:rise 3s linear infinite}
+@keyframes breath{50%{transform:scale(1.025,1.015)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes nod{50%{transform:rotate(3deg)}}
+@keyframes rise{20%{opacity:.9}to{transform:translateY(-110px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
+button b{font-weight:600}
+.party{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000b;color:#fff;text-align:center;padding:20px;cursor:pointer}
+.party h2{font-size:42px;color:#ffd54a;animation:zoom .7s cubic-bezier(.2,1.8,.4,1)}
+.party .cup{font-size:90px;animation:zoom 1s cubic-bezier(.2,1.8,.4,1)}
+.party i{position:absolute;top:-20px;width:9px;height:15px;animation:fall 2.5s linear infinite}
+.toast{position:fixed;z-index:20;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;padding:10px;text-align:center;background:var(--btn);border:3px solid var(--ink);border-radius:12px;pointer-events:none;animation:slide 2.5s both}
+@keyframes zoom{from{transform:scale(0) rotate(-20deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes slide{0%{transform:translateY(-150%);opacity:0}12%,85%{transform:none;opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.party *{animation:none!important}.party i{display:none}}button small{display:block}button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body><main><h1>Дневники бомжа</h1><div id="g"></div></main>
+<script>
+const R=["Бомж"];
+// на каждой ступени: [название, работа, реплика]
+const L=[
+[["Бомж","Собирать бутылки","Звон стекла — звон монет."]],
+[["Попрошайка","Просить у метро","Бабушка дала мелочь и совет."],["Дворник","Мести двор","Двор чист, дворник нет."],["Уличный музыкант","Петь в переходе","Вам заплатили, чтобы вы замолчали."]],
+[["Курьер","Везти пиццу","Один кусочек никто не заметил."],["Хозяин ларька","Продавать шаурму","Секрет соуса лучше не знать."],["Блогер","Снимать «Жизнь на дне»","Миллион просмотров и три доната."]],
+[["Бизнесмен","Открывать точки","Шаурма теперь франшиза."],["Криминальный авторитет","Решать вопросы","Вас уважают даже голуби."],["Звезда шоу-бизнеса","Дать концерт","Переход помнит, с чего всё началось."]],
+[["Мэр","Перерезать ленточки","Открыта лавочка. Торжественно."],["Нефтяной магнат","Качать нефть","Пахнет деньгами и соляркой."],["Основатель культа","Вести проповедь","Паства несёт конверты."]],
+[["Президент","Править страной","Картонная коробка стала музеем."],["Техномагнат","Запускать ракеты","Ракета почти долетела."],["Теневой кукловод","Дёргать за нитки","Никто вас не видел, все слушаются."]],
+[["Владыка мира: мудрый император","Править миром","Человечество аплодирует."],["Владыка мира: повелитель ИИ","Отдавать приказы роботам","Роботы говорят «слушаюсь»."],["Владыка мира: король бомжей","Раздавать всем коробки","Равенство достигнуто."]]
+];
+const EV=[["Нашли купюру в старой куртке.",1,0,0,0],["Ливень! Вы промокли.",0,-10,-8,0],["Дворовый пёс признал вас вожаком.",0,0,15,0],["Просроченный кефир дал о себе знать.",0,-15,-5,-10],["Добрая повариха накормила борщом.",0,5,10,25],["Обокрали во сне.",-1,0,-10,0]];
+let s;const fresh=()=>({h:80,m:60,f:60,$:0,a:0,l:0,p:0,d:1,msg:"Утро. Коробка под мостом. Пора менять жизнь."});
+try{s=JSON.parse(localStorage.getItem("bomzh"))}catch(e){}s=s||fresh();
+const base=()=>Math.round(50*5**s.l),fmt=n=>Math.round(n).toLocaleString("ru")+" ₽",cl=v=>Math.max(0,Math.min(100,v));
+// действия: название, описание, цена, доход, здоровье, настроение, сытость, авторитет
+function acts(){const b=base(),j=L[s.l][s.p];return[
+[j[1],"Доход и авторитет",0,b,-4,-7,-12,10,j[2]],
+["Рискованная афера","50%: тройной куш, иначе травма",0,0,0,0,-10,0,""],
+["Рыться в мусорке","Бесплатная еда, вредно",0,0,-8,-6,25,0,"Почти свежий беляш."],
+["Нормально поесть","Сытость и настроение",b*.4,0,3,8,45,0,"Горячий обед. Жизнь прекрасна."],
+["Поспать","Здоровье и настроение",0,0,14,10,-15,0,"Вам снилась корона."],
+["Лечиться","Много здоровья",b*.7,0,40,0,0,0,"Врач сказал: жить будете."],
+["Отдохнуть с друзьями","Много настроения",b*.3,0,-3,35,-8,0,"Костёр, гитара, байки."],
+["Заняться саморазвитием","Много авторитета",b*.5,0,0,-5,-10,18,"Прочитали книгу из макулатуры."]]}
+const rent=()=>Math.round(base()*(.8+s.d/200));
+// исход: [деньги (доля дохода), здоровье, настроение, сытость, авторитет, текст]; два исхода = случайность 50/50
+const CH=[
+["Вы нашли чужой кошелёк.",["Вернуть хозяину",[0,0,15,0,12,"Вас назвали честнейшим человеком."]],["Забрать себе",[2,0,0,0,0,"Деньги ваши!"],[-1,-20,-20,0,-10,"Поймали. Штраф и синяки."]]],
+["Незнакомец предлагает «верное дело».",["Вложиться",[3,0,15,0,5,"Дело выгорело!"],[-2,0,-25,0,-5,"Незнакомец исчез с деньгами."]],["Отказаться",[0,0,-3,0,3,"Осторожность тоже капитал."]]],
+["Бездомный пёс просит еды.",["Поделиться",[0,0,25,-20,5,"Пёс счастлив, вы тоже."]],["Пройти мимо",[0,0,-12,0,0,"Взгляд пса не выходит из головы."]]],
+["Вам предлагают сомнительный шашлык бесплатно.",["Съесть",[0,5,10,40,0,"Обошлось, и даже вкусно."],[0,-30,-10,10,0,"Отравление!"]],["Не рисковать",[0,0,-5,-5,0,"Желудок благодарен."]]],
+["Журналист хочет снять о вас сюжет.",["Дать интервью",[1,0,10,0,20,"Вы герой вечерних новостей."],[0,0,-25,0,-15,"Всё переврали. Позор."]],["Прогнать",[0,0,5,0,0,"Тишина дороже."]]]];
+function choose(k){const o=CH[s.ev][k+1],r=o.length>2&&Math.random()<.5?o[2]:o[1];
+s.$=Math.max(0,s.$+r[0]*base());s.h=cl(s.h+r[1]);s.m=cl(s.m+r[2]);s.f=cl(s.f+r[3]);s.a=Math.max(0,s.a+r[4]);s.msg=r[5];s.ev=null;draw()}
+// подстава: [текст, урон здоровью, на сколько уровней откат (9 = в самое начало), вес]
+const TR=[["Вас избили в тёмном переулке.",45,0],["Отравили на банкете!",55,0],["Партнёр переписал всё на себя.",15,1],["Компромат в новостях!",10,2],["Крупная облава: вас арестовали.",30,2],["Предательство века: у вас отнимают всё!",25,9]];
+const PAY=200000;
+function trap(pay){const t=TR[s.trap];if(pay){if(s.$<PAY)return;s.$-=PAY;s.msg="Вы откупились и остались при своём."}
+else{s.h=cl(s.h-t[1]);s.m=cl(s.m-25);if(t[2]&&s.l){s.l=Math.max(0,s.l-t[2]);s.p=0;s.q=0;s.a=0}
+if(t[2]==9){s.$=0;s.d=1;s.td=0;s.rd=0;s.q=0;s.a=0;s.msg="Вы потеряли всё. Снова коробка под мостом, игра начинается заново."}else s.msg="Подстава удалась. Придётся подниматься."}
+s.trap=null;draw()}
+function act(i){const x=acts()[i];if(s.$<x[2])return;let[, ,c,inc,h,m,f,a,msg]=x;
+if(i==1){if(Math.random()<.5){inc=base()*3;a=8;msg="Афера удалась!"}else{h=-25;m=-20;msg="Вас раскусили и побили."}}
+s.$+=inc-c;s.h+=h;s.m+=m;s.f+=f;s.a+=a;s.d++;
+if(Math.random()<.18){const e=EV[Math.random()*EV.length|0];s.$=Math.max(0,s.$+e[1]*base()*.6);s.h+=e[2];s.m+=e[3];s.f+=e[4];msg+=" "+e[0]}
+if(s.d-(s.rd||0)>5&&Math.random()<.12&&s.l<L.length-1){s.rd=s.d;const r=rent();if(s.$>=r){s.$-=r;msg+=" Расходы оплачены: "+fmt(r)+"."}else{s.$=0;s.m-=20;if(s.l){s.l--;s.p=0;s.a=0;s.q=0;msg+=" Нечем платить! Вы скатились на ступень ниже."}else{s.h-=15;msg+=" Нечем платить! Вас выгнали из-под моста."}}}
+if(s.l<L.length-1&&s.d-(s.td||0)>8&&Math.random()<.08){s.td=s.d;let k=Math.random()*TR.length|0;if(!s.l&&TR[k][2])k&=1;s.trap=k}
+if(Math.random()<.1)s.ev=Math.random()*CH.length|0;
+if(s.f<=0){s.h-=15;msg+=" Голод подтачивает здоровье!"}if(s.m<=0){s.h-=10;msg+=" Тоска губит вас!"}
+s.h=cl(s.h);s.m=cl(s.m);s.f=cl(s.f);s.msg=msg;draw()}
+// два промежуточных достижения на каждой ступени
+const Q=[["Раздобыть тёплую куртку","Занять лучшую теплотрассу"],["Восстановить паспорт","Снять комнату"],["Купить первый костюм","Нанять помощника"],["Купить чёрный лимузин","Завести связи наверху"],["Выиграть громкое дело","Собрать свою команду"],["Купить остров","Подписать мировой договор"]];
+function party(t,big){document.querySelectorAll(".party,.toast").forEach(e=>e.remove());
+const d=document.createElement("div");d.className=big?"party":"toast";d.setAttribute("role","status");
+if(big){let c="";for(let i=0;i<60;i++)c+=`<i style="left:${Math.random()*100}%;background:hsl(${i*47%360} 90% 60%);animation-delay:${-Math.random()*2.5}s"></i>`;
+d.innerHTML=c+`<div><div class="cup">${s.l==L.length-1?"👑":"🏆"}</div><h2>Новый уровень!</h2><h2>${t}</h2><div>Нажмите, чтобы продолжить</div></div>`;d.onclick=()=>d.remove()}
+else d.innerHTML=`${ICONS[s.l*2+s.q-1]} <b>Достижение!</b><br>${t}`;
+document.body.appendChild(d);setTimeout(()=>d.remove(),big?5000:2500)}
+function step(){const c=base()*3,q=s.q||0;if(q>1||s.$<c||s.a<40)return;s.$-=c;s.a=0;s.q=q+1;s.m=cl(s.m+15);s.msg="Достижение: "+Q[s.l][q]+"! 🏅";draw();party(Q[s.l][q])}
+function up(p){const need=base()*6;if((s.q||0)<2||s.$<need||s.a<60)return;s.q=0;s.$-=need;s.a=0;s.l++;s.p=p;s.m=cl(s.m+25);s.msg="Новый статус: "+L[s.l][p][0]+"!";draw();party(L[s.l][p][0],true)}
+function reset(){s=fresh();draw()}
+const bar=(n,v,c)=>`${n}: ${Math.round(v)}<div class="bar"><i style="width:${v}%;background:var(--${c})"></i></div>`;
+// возраст растёт с каждой ступенью и каждые 10 дней
+const age=()=>18+s.l*7+Math.floor((s.d-1)/10);
+const ITEMS=[["🍾"],["🥫","🧹","🎸"],["🍕","🌯","📱"],["💼","🔫","🎤"],["✂️","🛢️","📿"],["📜","🚀","🕹️"],["🌍","🤖","📦"]];
+function hero(){const a=age(),l=s.l,sick=s.h<35,sad=s.m<35,hungry=s.f<35,happy=s.m>75&&!sick&&!hungry;
+const coat=["#6b6252","#d97a1f","#2f7d6d","#34405c","#5b3a78","#1c2740","#a3172b"][l],hair=a<45?"#4a2c14":a<60?"#8d8d8d":"#eee",skin=sick?"#a9c488":"#f0bd92";
+const sky=[["#141b33","#4a3b55"],["#5d7690","#c7b9a5"],["#4f9fd8","#ffe0ae"],["#283a6b","#f08a5d"],["#3b1f5c","#e76f8a"],["#06122e","#2d5d9f"],["#4a1608","#ffc94d"]][l];
+const T=(x,y,t,c="pop",z=22)=>`<text class="${c}" x="${x}" y="${y}" font-size="${z}">${t}</text>`;
+const P=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const E=(x,y,rx,ry,c,x2="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" ${x2}/>`;
+let bg=`<rect width="200" height="190" fill="url(#sky)"/>`;
+if(l==0||l>4)for(let i=0;i<18;i++)bg+=E(i*47%196+2,i*29%80+5,1.2,1.2,"#fff",`class="tw" style="animation-delay:${i%7*.3}s"`);
+bg+=E(166,30,14,14,l==0?"#e8e6d0":"#ffe08a");
+[60,90,50,105,70,95,55].forEach((h,i)=>{const x=i*30-4;bg+=`<rect x="${x}" y="${160-h}" width="27" height="${h}" fill="#000" opacity=".28"/>`;for(let y=168-h;y<148;y+=14)bg+=`<rect x="${x+6}" y="${y}" width="5" height="6" fill="#ffd978" opacity="${(i+y)%3?.7:.15}"/>`});
+bg+=`<rect y="160" width="200" height="30" fill="${l<2?"#4b4038":l<5?"#6b5a52":"#7a1f2b"}"/>`;
+if(l==0)bg+=`<path d="M8 172V135L40 126L58 140V172Z" fill="#a87c4c"/>`+P("M8 135L40 145L58 140M40 145V172","#6e4d2b",2);
+if(l>4)bg+=P("M16 160V45M184 160V45","#ffd54a",5)+`<path class="flag" d="M18 46h26l-7 10 7 10H18ZM182 46h-26l7 10-7 10h26Z" fill="#c4202e"/>`;
+let fx=(sick?T(14,105,"🤒"):"")+(sad?T(80,24,"🌧️","pop",34)+T(83,74,"💧","drop",10)+T(108,74,"💧","drop",10):"")+(hungry?E(170,62,23,19,"#fff")+E(141,77,4,4,"#fff")+T(157,70,"🍗")+T(30,135,"урр…","pop",14):"")+(happy?T(36,62,"🎵")+T(150,105,"✨"):"");
+if(l>2)for(let i=0;i<7;i++)fx+=T(12+i*28,150,l>4?"✨":"💵","rise",11).replace('class','style="animation-delay:'+i*.45+'s" class');
+const eye=x=>E(x,51,5,4,"#fff")+E(x,51.5,2.6,2.8,"#26180e")+E(x+1,50,.9,.9,"#fff");
+const mouth=s.m>40?"M91 63Q100 71 109 63":"M92 68Q100 61 108 68";
+return `<svg class="hero l${l}${sick?" sick":""}${sad?" sad":""}" viewBox="0 0 200 190" role="img" aria-label="${L[l][s.p][0]}, возраст ${a}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="shade"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".4"/></linearGradient></defs>
+${bg}${l==6?E(100,88,70,74,"#ffe27a",'class="halo"'):""}${E(100,179,40,6,"#000",'opacity=".35"')}<g class="body">
+${l>4?`<path class="cape" d="M82 82Q56 130 50 170Q100 158 150 170Q144 130 118 82Z" fill="${l==6?"#c4142a":"#20202c"}"/>`:""}
+${P("M90 132L86 172M110 132L114 172","#252a38",13)}${E(82,175,12,6,"#1a120c")}${E(118,175,12,6,"#1a120c")}
+<g class="breath">${P("M82 90Q66 104 66 123",coat,12)}${E(66,128,6,6,skin)}
+<path id="torso" d="M78 86Q80 74 100 74T122 86L127 138Q100 147 73 138Z" fill="${coat}"/><path d="M78 86Q80 74 100 74T122 86L127 138Q100 147 73 138Z" fill="url(#shade)"/>
+${l==0?`<path d="M81 108h15v14H81zM106 122h13v10h-13z" fill="#b59564"/>`+P("M88 78l8 14M112 78l-5 18","#3d372c",2):l==1||l==2?P("M100 80V141","#fff8",2):`<path d="M89 76L100 100L111 76Z" fill="#fff"/><path d="M100 80l-5 24 5 8 5-8Z" fill="#ffd54a"/>`+P("M89 76L96 112M111 76L104 112","#0005",4)}
+<g class="arm">${P("M118 89Q136 94 146 108",coat,12)}${E(149,111,6,6,skin)}<text x="139" y="115" font-size="27">${ITEMS[l][s.p]}</text></g></g>
+<g class="head"><rect x="93" y="66" width="14" height="12" fill="${skin}"/>${E(76,52,4,6,skin)}${E(124,52,4,6,skin)}${E(100,50,24,26,skin)}
+<path d="M75 50Q70 20 101 21Q130 22 125 50Q121 34 111 33Q95 43 80 36Z" fill="${hair}"/>
+${l==0||a>=50?`<path d="M78 58Q79 ${a>=60?108:89} 100 ${a>=60?106:88}T122 58Q111 66 100 57Q89 66 78 58Z" fill="${hair}"/>`:""}
+<g class="blink">${eye(91)}${eye(109)}</g>${P(sad?"M85 45L96 41M104 41L115 45":"M85 42Q91 39 96 43M104 43Q109 39 115 42",a<60?"#3a2412":"#ddd",2.5)}
+${P("M100 52l-3 7h5","#b9805a",2)}${P(mouth,"#8a2b2b",3)}${happy?E(83,60,5,3,"#e8707099")+E(117,60,5,3,"#e8707099"):""}
+${l==6?`<path d="M78 29V5l11 11 11-15 11 15 11-11v24Z" fill="#ffd54a" stroke="#8a6500" stroke-width="2"/>`+E(100,22,3,4,"#d21f3c")+E(87,23,2,3,"#2a6fdb")+E(113,23,2,3,"#2a6fdb"):""}</g></g>${fx}${badges()}</svg>`}
+// значки всех полученных достижений; последнее крупно показывается в углу
+const ICONS=["🧥","♨️","🪪","🛏️","👔","🧑‍💼","🚘","🤝","⚖️","👥","🏝️","🕊️"];
+function badges(){const n=Math.min(ICONS.length,s.l*2+(s.q||0));if(!n)return"";
+let o=ICONS.slice(0,n).map((c,i)=>`<circle cx="${11+i*16}" cy="11" r="8" fill="#ffd54a"/><text x="${11+i*16}" y="15" font-size="10" text-anchor="middle">${c}</text>`).join("");
+if(s.q)o+=`<g class="pop"><circle cx="27" cy="45" r="19" fill="#fff" stroke="#ffd54a" stroke-width="4"/><text x="27" y="53" font-size="22" text-anchor="middle">${ICONS[n-1]}</text></g>`;
+return o}
+// пока игрока нет: голод, тоска, потеря авторитета и статуса
+function idle(){const now=Date.now(),h=Math.max(0,(now-(s.t||now))/36e5);s.t=now;if(!h||s.h<=0)return;
+const starve=Math.max(0,h-s.f/4);s.f=cl(s.f-h*4);s.m=cl(s.m-h*2);s.a=Math.max(0,Math.round(s.a-h*1.5));s.h=cl(s.h-starve*3);
+s.away=(s.away||0)+h;let down=0;while(s.away>=24){s.away-=24;if(s.l){s.l--;s.p=0;s.q=0;down++}}
+if(h>=1)s.msg="Вас не было "+Math.floor(h)+" ч. "+(s.h<=0?"Герой умер от голода.":"Герой проголодался и заскучал, авторитет упал."+(down?" Деградация: минус ступеней "+down+".":""))}
+function draw(){s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}
+const need=base()*6,q=s.q||0,top=s.l==L.length-1;
+let o=`<div class="c"><h2 style="margin:0 0 8px">${L[s.l][s.p][0]}</h2>${hero()}<div style="text-align:center;margin-bottom:8px"><b>Возраст: ${age()}</b></div>${bar("❤️ Здоровье",s.h,"red")}${bar("🙂 Настроение",s.m,"blue")}${bar("🍞 Голод (сытость)",s.f,"green")}<b>${fmt(s.$)}</b>, день ${s.d}, авторитет ${s.a}${s.l<L.length-1?`<div>Расходы ${fmt(rent())} могут нагрянуть внезапно</div>`:""}</div><div class="c" aria-live="polite">${s.msg}</div>`;
+if(s.h<=0)o+=`<h2>Игра окончена</h2><button onclick="reset()">Начать заново</button>`;
+else if(s.trap!=null){const t=TR[s.trap];o+=`<h2 style="color:var(--red)">⚠️ ${t[0]}</h2><button ${s.$<PAY?"disabled":""} onclick="trap(true)"><b>Заплатить ${fmt(PAY)} и остаться</b></button><button onclick="trap(false)"><b>Принять удар</b><small>Здоровье −${t[1]}${t[2]==9?", всё сначала":t[2]&&s.l?", уровней вниз: "+Math.min(t[2],s.l):""}</small></button>`}
+else if(s.ev!=null)o+=`<h2>${CH[s.ev][0]}</h2>`+CH[s.ev].slice(1).map((c,k)=>`<button onclick="choose(${k})"><b>${c[0]}</b></button>`).join("");
+else{if(top)o+=`<h2>Победа! Мир ваш за ${s.d} дней 👑</h2><button onclick="reset()">Пройти другим путём</button>`;
+else if(q<2){o+=`<h2>Достижение ${q+1} из 2</h2><button ${s.$<base()*3||s.a<40?"disabled":""} onclick="step()"><b>${Q[s.l][q]}</b><small>Нужно ${fmt(base()*3)} и 40 авторитета</small></button>`}else{o+=`<h2>Кем стать дальше</h2><div>Нужно ${fmt(need)} и 60 авторитета</div>`+L[s.l+1].map((j,i)=>`<button ${s.$<need||s.a<60?"disabled":""} onclick="up(${i})"><b>${j[0]}</b></button>`).join("")}
+o+=`<h2>Что делать</h2>`+acts().map((x,i)=>`<button ${s.$<x[2]?"disabled":""} onclick="act(${i})"><b>${x[0]}</b><small>${x[1]}${x[2]?", "+fmt(x[2]):""}${i==0?", +"+fmt(x[3]):""}</small></button>`).join("")+`<button onclick="reset()">Сбросить игру</button>`}
+document.getElementById("g").innerHTML=o}
+idle();draw();
+document.addEventListener("visibilitychange",()=>{if(document.hidden){s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}}else{idle();draw()}});
+</script>
+</body>
+</html>
