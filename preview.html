@@ -16,12 +16,12 @@ body{margin:0;min-height:100dvh;padding:12px;background:#172630;color:#3b291a;fo
 .hero.male{background-image:var(--male-sprite)}.hero.female{background-image:var(--female-sprite)}
 @keyframes frames{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:0%}}
 @keyframes frames-once{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:100%}}
-.stage[data-action="work"] .hero{background-position-y:0%;animation:frames .76s linear infinite}
-.stage[data-action="food"] .hero{background-position-y:20%;animation:frames .76s linear infinite}
-.stage[data-action="sleep"] .hero{background-position-y:40%;animation:frames 1.12s linear infinite}
-.stage[data-action="scavenge"] .hero{background-position-y:60%;animation:frames .76s linear infinite}
-.stage[data-action="rest"] .hero{background-position-y:80%;animation:frames .9s linear infinite}
-.stage[data-action="heal"] .hero{background-position-y:100%;animation:frames .76s linear infinite}
+.stage[data-action="work"] .hero{background-position-y:0%;animation:frames .48s linear infinite}
+.stage[data-action="food"] .hero{background-position-y:20%;animation:frames .48s linear infinite}
+.stage[data-action="sleep"] .hero{background-position-y:40%;animation:frames-once 1.2s linear 1 forwards}
+.stage[data-action="scavenge"] .hero{background-position-y:60%;animation:frames .48s linear infinite}
+.stage[data-action="rest"] .hero{background-position-y:80%;animation:frames .72s linear infinite}
+.stage[data-action="heal"] .hero{background-position-y:100%;animation:frames .48s linear infinite}
 .stage[data-action="idle"] .hero{background-position:0 0;animation:none}
 .activity{position:absolute;z-index:4;left:10px;right:10px;top:10px;background:#fff4dfed;border:3px solid #3a281a;border-radius:15px;padding:10px 12px;box-shadow:0 4px 0 #0004}
 .activity b{display:block;font-size:16px}.activity span{font-size:13px;color:#765638}
@@ -61,7 +61,7 @@ idle:["Персонаж на улице","Спокойная поза. Аним�
 work:["Работа","Герой подметает улицу. Четыре кадра, цикл 0,48 с."],
 food:["Перекус","Герой достаёт еду и ест. Четыре кадра, цикл 0,48 с."],
 sleep:["Сон","Герой ложится и засыпает. Сюжетная последовательность, 1,2 с."],
-scavenge:["Поиск еды","Герой ищет еду в контейнере. Четыре кадра, цикл 0,76 с."],
+scavenge:["Поиск еды","Герой ищет еду в контейнере. Четыре кадра, цикл 0,48 с."],
 rest:["Отдых","Герой отдыхает с радио. Четыре кадра, цикл 0,72 с."],
 heal:["Лечение","Герой восстанавливается. Четыре кадра, цикл 0,76 с."]
 };
