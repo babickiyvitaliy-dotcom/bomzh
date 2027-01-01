@@ -14,8 +14,8 @@ body{margin:0;min-height:100dvh;padding:12px;background:#172630;color:#3b291a;fo
 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#172c3715,transparent 28%,transparent 76%,#24160b30)}
 .hero{position:absolute;z-index:2;left:50%;bottom:3.5%;transform:translateX(-50%) translateZ(0);width:min(58%,300px);max-height:82%;aspect-ratio:4/5;background-repeat:no-repeat;background-size:400% 600%;background-position:0 0;image-rendering:auto;filter:drop-shadow(0 8px 5px #20140c58);backface-visibility:hidden}
 .hero.male{background-image:var(--male-sprite)}.hero.female{background-image:var(--female-sprite)}
-@keyframes frames{from{background-position-x:0%}to{background-position-x:100%}}
-.stage[data-action="work"] .hero{background-position-y:0%;animation:frames .76s steps(4,end) infinite}
+@keyframes frames{0%{background-position-x:0%}25%{background-position-x:33.333333%}50%{background-position-x:66.666667%}75%{background-position-x:100%}100%{background-position-x:100%}}
+.stage[data-action="work"] .hero{background-position-y:0%;animation:frames .76s steps(1,end) infinite}
 .stage[data-action="food"] .hero{background-position-y:20%;animation:frames .76s steps(4,end) infinite}
 .stage[data-action="sleep"] .hero{background-position-y:40%;animation:frames 1.12s steps(4,end) infinite}
 .stage[data-action="scavenge"] .hero{background-position-y:60%;animation:frames .76s steps(4,end) infinite}
