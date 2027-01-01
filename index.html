@@ -32,7 +32,7 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 .scene{position:relative;min-height:0;border:4px solid #382416;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#91c9e8 0%,#b9d9df 55%,#d9bb91 56%,#947052 100%);box-shadow:0 5px 0 #24170e7a,inset 0 0 0 4px #f6d7a4;isolation:isolate}
 .scene:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(43,72,92,.12),transparent 18%,transparent 82%,rgba(43,72,92,.12)),radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.22),transparent 65%)}
 .scene:after{content:"";position:absolute;z-index:1;left:12%;right:12%;bottom:5%;height:18px;border-radius:50%;background:rgba(46,34,24,.22);filter:blur(8px);pointer-events:none}
-.scene-backdrop,.scene-shade{display:none!important}
+.scene-backdrop{display:none!important}.scene-shade{display:block!important;position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(19,31,42,.08),transparent 30%,transparent 78%,rgba(24,16,12,.24))}
 .scene-character{z-index:2;left:50%;bottom:5%;width:min(68%,290px);height:74%;filter:drop-shadow(0 9px 6px #2b1a0e66)}
 .scene[data-sick="true"]{background:linear-gradient(180deg,#8eb8ae 0%,#b8c9b7 55%,#c7a986 56%,#80634b 100%)}
 .scene[data-sick="true"] .scene-backdrop{filter:none}
@@ -130,25 +130,34 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 @keyframes hero-food-prop{0%{opacity:0;transform:translate(-55px,35px) scale(.45)}35%,70%{opacity:1;transform:translate(0,-4px) scale(1)}100%{opacity:0;transform:translate(5px,-20px) scale(.5)}}@keyframes hero-work-prop{0%,100%{opacity:.3;transform:translate(-35px,30px) rotate(-30deg)}50%{opacity:1;transform:translate(35px,-5px) rotate(25deg)}}@keyframes hero-zzz{0%{opacity:0;transform:translate(10px,20px) scale(.5)}30%,75%{opacity:1}100%{opacity:0;transform:translate(65px,-65px) scale(1.3)}}@keyframes hero-search-prop{0%,100%{opacity:.2;transform:translate(-25px,25px)}50%{opacity:1;transform:translate(28px,-5px)}}@keyframes hero-heal-prop{0%{opacity:0;transform:translateY(25px) scale(.5)}35%,75%{opacity:1}100%{opacity:0;transform:translateY(-45px) scale(1.2)}}@keyframes hero-rest-prop{0%{opacity:0;transform:translate(-30px,20px)}40%,70%{opacity:1}100%{opacity:0;transform:translate(35px,-35px)}}
 .hero-create{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:linear-gradient(180deg,#182c3bef,#392313f2)}.hero-create-card{width:min(100%,420px);padding:18px;border:3px solid #2e1c10;border-radius:22px;background:linear-gradient(160deg,#ffe7bc,#bd8956);box-shadow:0 12px 35px #0008;text-align:center;color:#2e1c10}.hero-create-card h1{font:900 29px/1.05 system-ui;margin:0 0 6px}.hero-create-card p{margin:0 0 14px;font-weight:700}.gender-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gender-choice button{border:3px solid #624329;border-radius:15px;background:#f8e4c2;color:#352214;padding:9px 4px;font-weight:900}.gender-choice button.selected{border-color:#2485ce;box-shadow:0 0 0 3px #5db9ed66;background:#fff2d5}.gender-choice .gender-avatar{display:block;font-size:62px;line-height:1.25}.hero-create-card input{width:100%;border:2px solid #6e4b2d;border-radius:12px;padding:12px;font-size:16px;font-weight:700;background:#fff9ed;color:#352214}.hero-create-card .start-hero{width:100%;margin-top:12px;border:2px solid #245018;border-radius:13px;padding:13px;background:linear-gradient(#9de34f,#4eaa24);color:#16330e;font-weight:950;font-size:17px}
 
-/* True frame-by-frame character artwork. */
-.scene{background:linear-gradient(180deg,#9bcde5 0%,#d5dfd3 54%,#c9aa84 55%,#88694e 100%)}
-.scene-art{position:absolute;z-index:0;inset:0;background-image:var(--street-scene-image,none);background-size:cover;background-position:center center;transform:scale(1.005)}
-.scene-shade{z-index:1;background:linear-gradient(180deg,rgba(20,35,45,.06),transparent 28%,transparent 78%,rgba(31,20,11,.16))}
-.hero-loading{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:10px 14px;border:2px solid #5d4029;border-radius:12px;background:#fff0d5;color:#563b27;font-size:14px;font-weight:800;text-align:center;box-shadow:0 3px 0 #3c2718}.hero-sprite{position:absolute;z-index:2;left:50%;bottom:3.5%;width:min(58%,300px);max-height:82%;aspect-ratio:4/5;transform:translateX(-50%) translateZ(0);background-repeat:no-repeat;background-size:400% 600%;background-position:0% 0%;background-color:transparent;image-rendering:auto;filter:drop-shadow(0 8px 5px #20140c58);pointer-events:none;backface-visibility:hidden;will-change:background-position}
-.hero-sprite.female{background-image:var(--hero-female-image,none)}
-.hero-sprite.male{background-image:var(--hero-male-image,none)}
-@keyframes sprite-frames{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:0%}}
-@keyframes sprite-frames-once{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:100%}}
-.scene[data-action="work"] .hero-sprite,.scene[data-action="extra_shift"] .hero-sprite,.scene[data-action="perform"] .hero-sprite,.scene[data-action="rush_order"] .hero-sprite,.scene[data-action="open_stall"] .hero-sprite,.scene[data-action="branch"] .hero-sprite,.scene[data-action="drill"] .hero-sprite,.scene[data-action="concert"] .hero-sprite,.scene[data-action="settle"] .hero-sprite,.scene[data-action="shadow"] .hero-sprite{background-position-y:0%;animation:sprite-frames .4s linear infinite}
-.scene[data-action="food"] .hero-sprite,.scene[data-action="feedpet"] .hero-sprite{background-position-y:20%;animation:sprite-frames .48s linear infinite}
-.scene[data-action="sleep"] .hero-sprite{background-position-y:40%;animation:sprite-frames-once 1.2s linear 1 forwards}
-.scene[data-action="scavenge"] .hero-sprite{background-position-y:60%;animation:sprite-frames .4s linear infinite}
-.scene[data-action="rest"] .hero-sprite,.scene[data-action="ask_help"] .hero-sprite,.scene[data-action="study"] .hero-sprite,.scene[data-action="viral_video"] .hero-sprite,.scene[data-action="public_decision"] .hero-sprite,.scene[data-action="gather"] .hero-sprite,.scene[data-action="decree"] .hero-sprite,.scene[data-action="ai_project"] .hero-sprite{background-position-y:80%;animation:sprite-frames .72s linear infinite}
-.scene[data-action="heal"] .hero-sprite{background-position-y:100%;animation:sprite-frames-once .9s linear 1 forwards}
-.scene[data-action="idle"] .hero-sprite{background-position:0% 0%;animation:none}
-.scene[data-sick="true"] .hero-sprite{filter:hue-rotate(65deg) saturate(.62) drop-shadow(0 8px 5px #20140c58)}
-@media(max-height:700px){.hero-sprite{width:min(54%,260px);bottom:3%}}
-@media(prefers-reduced-motion:reduce){.hero-sprite{animation:none!important}}
+/* 8-frame hand-drawn animation rows, loaded as sharp transparent PNG strips. */
+.scene{background:#5b3d2c}
+.scene-art{position:absolute;z-index:0;inset:-3%;background-image:var(--street-scene-image,none);background-size:cover;background-position:center;transform:scale(1.04);animation:street-parallax 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes street-parallax{from{transform:scale(1.04) translate3d(-.6%,0,0)}to{transform:scale(1.08) translate3d(.8%,-.4%,0)}}
+.scene-atmosphere{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
+.scene-atmosphere:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 28%,rgba(255,221,137,.12),transparent 38%);animation:lamp-breathe 5s ease-in-out infinite alternate}
+@keyframes lamp-breathe{from{opacity:.45}to{opacity:1}}
+.hero-sprite{position:absolute;z-index:2;left:50%;bottom:3.5%;width:min(66%,340px);max-height:86%;aspect-ratio:1/1;transform:translateX(-50%) translateZ(0);background-repeat:no-repeat;background-size:800% 100%;background-position:0% 0%;background-color:transparent;image-rendering:auto;filter:drop-shadow(0 9px 6px #20140c66);pointer-events:none;backface-visibility:hidden;will-change:background-position,transform;transition:filter .25s,transform .25s}
+.scene[data-action="work"] .hero-sprite,.scene[data-action="extra_shift"] .hero-sprite,.scene[data-action="perform"] .hero-sprite,.scene[data-action="rush_order"] .hero-sprite,.scene[data-action="open_stall"] .hero-sprite,.scene[data-action="branch"] .hero-sprite,.scene[data-action="drill"] .hero-sprite,.scene[data-action="concert"] .hero-sprite,.scene[data-action="settle"] .hero-sprite,.scene[data-action="shadow"] .hero-sprite{animation:sprite-frames .8s linear infinite}
+.scene[data-action="food"] .hero-sprite,.scene[data-action="feedpet"] .hero-sprite{animation:sprite-frames .96s linear infinite}
+.scene[data-action="sleep"] .hero-sprite{animation:sprite-frames-once 1.2s linear 1 forwards}
+.scene[data-action="scavenge"] .hero-sprite{animation:sprite-frames .8s linear infinite}
+.scene[data-action="rest"] .hero-sprite,.scene[data-action="ask_help"] .hero-sprite,.scene[data-action="study"] .hero-sprite,.scene[data-action="viral_video"] .hero-sprite,.scene[data-action="public_decision"] .hero-sprite,.scene[data-action="gather"] .hero-sprite,.scene[data-action="decree"] .hero-sprite,.scene[data-action="ai_project"] .hero-sprite{animation:sprite-frames 1.44s linear infinite}
+.scene[data-action="heal"] .hero-sprite{animation:sprite-frames-once 1.08s linear 1 forwards}
+.scene[data-action="idle"] .hero-sprite{animation:none;background-position:0% 0%}
+@keyframes sprite-frames{0%{background-position-x:0%;animation-timing-function:steps(1,end)}12.5%{background-position-x:14.285714%;animation-timing-function:steps(1,end)}25%{background-position-x:28.571429%;animation-timing-function:steps(1,end)}37.5%{background-position-x:42.857143%;animation-timing-function:steps(1,end)}50%{background-position-x:57.142857%;animation-timing-function:steps(1,end)}62.5%{background-position-x:71.428571%;animation-timing-function:steps(1,end)}75%{background-position-x:85.714286%;animation-timing-function:steps(1,end)}87.5%,100%{background-position-x:100%}}
+@keyframes sprite-frames-once{0%{background-position-x:0%;animation-timing-function:steps(1,end)}12.5%{background-position-x:14.285714%;animation-timing-function:steps(1,end)}25%{background-position-x:28.571429%;animation-timing-function:steps(1,end)}37.5%{background-position-x:42.857143%;animation-timing-function:steps(1,end)}50%{background-position-x:57.142857%;animation-timing-function:steps(1,end)}62.5%{background-position-x:71.428571%;animation-timing-function:steps(1,end)}75%{background-position-x:85.714286%;animation-timing-function:steps(1,end)}87.5%,100%{background-position-x:100%}}
+.scene[data-hungry="true"] .hero-sprite{transform:translateX(-50%) translateY(3%) scale(.96);filter:saturate(.72) drop-shadow(0 9px 6px #20140c66)}
+.scene[data-low-mood="true"] .hero-sprite{filter:saturate(.78) brightness(.92) drop-shadow(0 9px 6px #20140c66)}
+.scene[data-cold="true"] .scene-shade{background:linear-gradient(180deg,rgba(80,153,220,.2),rgba(92,167,220,.05) 48%,rgba(105,162,210,.16))}
+.scene[data-cold="true"] .scene-status:after{content:" · ❄️ холодно"}
+.scene[data-dead="true"] .scene-shade{background:linear-gradient(180deg,rgba(19,25,38,.22),rgba(19,25,38,.48))}
+.scene[data-dead="true"] .hero-sprite{animation:hero-fall .9s ease-in-out forwards!important;filter:grayscale(.8) brightness(.68) drop-shadow(0 9px 6px #20140c66)}
+@keyframes hero-fall{0%{transform:translateX(-50%) rotate(0) translateY(0)}70%{transform:translateX(-50%) rotate(70deg) translateY(8%)}100%{transform:translateX(-50%) rotate(82deg) translateY(9%)}}
+.condition-face{position:absolute;z-index:5;right:13%;top:43%;font-size:clamp(22px,6vw,34px);filter:drop-shadow(0 2px 3px #24180d88);animation:condition-bob 1.3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes condition-bob{to{transform:translateY(-7px) rotate(5deg)}}
+@media(max-height:700px){.hero-sprite{width:min(59%,290px);bottom:3%}}
+@media(prefers-reduced-motion:reduce){.hero-sprite,.scene-art,.scene-atmosphere:before,.condition-face{animation:none!important}}
 </style>
 </head>
 <body><main id="screen"><div id="app"></div></main><script>
@@ -279,36 +288,21 @@ function closePanel(){tab='game';render();}
 function actionLabel(id){return ({work:'Работа',food:'Перекус',sleep:'Сон',rest:'Отдых',scavenge:'Поиск еды',heal:'Лечение',study:'Саморазвитие',feedpet:'Покормить Шарика',ask_help:'Просьба о помощи',extra_shift:'Дополнительная смена',perform:'Уличное выступление',rush_order:'Срочный заказ',open_stall:'Новая точка',viral_video:'Съёмка ролика',branch:'Открытие филиала',settle:'Разбор вопроса',concert:'Концерт',public_decision:'Решение',drill:'Расширение добычи',gather:'Собрание',decree:'Указ',ai_project:'Проект ИИ',shadow:'Влияние из тени'})[id]||'Действие';}
 function actionIcon(id){return ({work:'🧹',food:'🥪',sleep:'💤',rest:'🎲',scavenge:'🗑️',heal:'💊',study:'📚',feedpet:'🐕',ask_help:'🫴',extra_shift:'🧹',perform:'🎸',rush_order:'🛵',open_stall:'🌯',viral_video:'📱',branch:'🏪',settle:'🤝',concert:'🎤',public_decision:'🏛️',drill:'🛢️',gather:'📿',decree:'📜',ai_project:'🤖',shadow:'🕶️'})[id]||'✨';}
 let VISUAL_ASSETS=null, VISUAL_LOAD_ERROR='';
+function frameForAction(action){return ({work:'work',extra_shift:'work',perform:'work',rush_order:'work',open_stall:'work',branch:'work',drill:'work',concert:'work',settle:'work',shadow:'work',food:'food',feedpet:'food',sleep:'sleep',scavenge:'scavenge',rest:'rest',ask_help:'rest',study:'rest',viral_video:'rest',public_decision:'rest',gather:'rest',decree:'rest',ai_project:'rest',heal:'heal'})[action]||'rest';}
 function heroGraphic(action='idle'){
  if(!VISUAL_ASSETS)return `<div class="hero-loading">${VISUAL_LOAD_ERROR||'Готовим персонажа…'}</div>`;
- const gender=s.player.gender==='female'?'female':'male';
- return `<div class="hero-sprite ${gender}" role="img" aria-label="${gender==='female'?'Женский':'Мужской'} персонаж"></div>`;
+ const gender=s.player.gender==='female'?'female':'male',frame=frameForAction(action);
+ return `<div class="hero-sprite ${gender}" data-frame="${frame}" style="--sprite-url:var(--hero-${gender}-${frame},none)" role="img" aria-label="${gender==='female'?'Женский':'Мужской'} персонаж"></div>`;
 }
 function sceneArtwork(){
- return `<div class="scene-art" aria-hidden="true"></div><div class="scene-shade" aria-hidden="true"></div>`;
+ return `<div class="scene-art" aria-hidden="true"></div><div class="scene-atmosphere" aria-hidden="true"></div><div class="scene-shade" aria-hidden="true"></div>`;
 }
-async function readSpriteParts(prefix,count){
- const parts=await Promise.all(Array.from({length:count},(_,i)=>{
-  const n=String(i+1).padStart(2,'0');
-  return fetch(`assets/sprites/${prefix}-${n}.txt`,{cache:'force-cache'}).then(r=>{
-   if(!r.ok)throw new Error('Не найден файл '+prefix+'-'+n);
-   return r.text();
-  });
- }));
- return parts.join('');
-}
-async function readActionSheet(gender){
- const path=`assets/action-sheets/${gender}-sheet.avif.b64?v=2.1`;
+async function loadVisualAsset(path){
  const response=await fetch(path,{cache:'no-cache'});
- if(!response.ok)throw new Error('Не найден спрайт-лист '+gender);
- const encoded=(await response.text()).trim();
- if(encoded.length<10000||!/^([A-Za-z0-9+/]+={0,2})$/.test(encoded))throw new Error('Повреждён спрайт-лист '+gender);
- return encoded;
-}
-function spriteObjectUrl(base64,mime='image/avif'){
- const binary=atob(base64),bytes=new Uint8Array(binary.length);
- for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
- return URL.createObjectURL(new Blob([bytes],{type:mime}));
+ if(!response.ok)throw new Error('Не найден графический файл '+path);
+ const url=URL.createObjectURL(await response.blob());
+ await preloadImage(url);
+ return url;
 }
 function preloadImage(url){
  return new Promise((resolve,reject)=>{
@@ -320,25 +314,17 @@ function preloadImage(url){
 }
 async function loadVisualAssets(){
  try{
-  const [male,female,street]=await Promise.all([
-   readActionSheet('male'),readActionSheet('female'),readSpriteParts('street',2)
-  ]);
-  const urls={
-   male:spriteObjectUrl(male),
-   female:spriteObjectUrl(female),
-   street:spriteObjectUrl(street)
-  };
-  await Promise.all(Object.values(urls).map(preloadImage));
-  document.documentElement.style.setProperty('--hero-male-image',`url("${urls.male}")`);
-  document.documentElement.style.setProperty('--hero-female-image',`url("${urls.female}")`);
-  document.documentElement.style.setProperty('--street-scene-image',`url("${urls.street}")`);
-  VISUAL_ASSETS=urls;
-  VISUAL_LOAD_ERROR='';
-  render();
+  const actions=['work','food','sleep','scavenge','rest','heal'],genders=['male','female'];
+  const jobs=[loadVisualAsset('assets/animation-v3/street.jpg'),...genders.flatMap(g=>actions.map(a=>loadVisualAsset(`assets/animation-v3/${g}-${a}.png`)))];
+  const loaded=await Promise.all(jobs),urls={street:loaded[0]};
+  let i=1;for(const gender of genders)for(const action of actions)urls[`${gender}-${action}`]=loaded[i++];
+  const root=document.documentElement;
+  root.style.setProperty('--street-scene-image',`url("${urls.street}")`);
+  for(const [key,url] of Object.entries(urls))if(key!=='street')root.style.setProperty(`--hero-${key}`,`url("${url}")`);
+  VISUAL_ASSETS=urls;VISUAL_LOAD_ERROR='';render();
  }catch(err){
   VISUAL_LOAD_ERROR='Не удалось загрузить игровую графику. Обнови приложение.';
-  console.error('Visual asset load failed:',err);
-  render();
+  console.error('Visual asset load failed:',err);render();
  }
 }
 
@@ -354,8 +340,8 @@ function mainGame(){const p=s.player,c=prof(),latest=s.log[0],active=visualActio
   <div class="hud-meta"><span class="tag">${c.icon} ${c.name}</span><span class="tag">⭐ ${s.progress.reputation} реп.</span><span class="tag">☠️ ${Math.round(s.danger)} риск</span>${s.debt>0?`<span class="tag">Долг ${money(s.debt)}</span>`:''}</div>
   <div class="stats">${compactStat('Здоровье',p.health,'#d95343','❤️')}${compactStat('Настроение',p.mood,'#5798d2','🙂')}${compactStat('Сытость',p.satiety,'#76a94d','🍞')}</div>
  </section>
- <section class="scene" id="scene" data-action="${active}" data-sick="${sick?'true':'false'}">
-  ${sceneArtwork()}${heroGraphic(active)}<div class="sick-glow"></div><div class="sick-face">🤢</div>
+ <section class="scene" id="scene" data-action="${active}" data-sick="${sick?'true':'false'}" data-hungry="${p.satiety<=20?'true':'false'}" data-low-mood="${p.mood<=20?'true':'false'}" data-cold="false" data-dead="${s.status==='GAME_OVER'?'true':'false'}">
+  ${sceneArtwork()}${heroGraphic(active)}<div class="sick-glow"></div><div class="sick-face">🤢</div><span class="fx" aria-hidden="true">${actionIcon(active)}</span><span class="fx-secondary" aria-hidden="true">✨</span>${s.status==='GAME_OVER'?'<div class="condition-face">💀</div>':p.satiety<=20?'<div class="condition-face">🥺</div>':p.mood<=20?'<div class="condition-face">😔</div>':''}
   <div class="activity"><span class="activity-icon">${actionIcon(active)}</span><div class="activity-copy"><b>${escapeHTML(activityTitle)}</b><span>${escapeHTML(activityText)}</span></div></div>
   <div class="scene-status">${status} · ход ${s.turnCount}</div>
  </section>
