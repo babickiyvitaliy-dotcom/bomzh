@@ -2,225 +2,137 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Дневники бомжа</title>
-<meta name="claude:search" content="Браузерная игра «Дневники бомжа» на русском: путь от бомжа до владыки мира. Игрок следит за здоровьем, настроением и голодом, зарабатывает и выбирает карьерную ветку. Оформление под картон и маркер.">
-<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b98d5c">
+<title>Дневники бомжа · V2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#b98d5c;--card:#d9b383;--ink:#2b1d10;--btn:#efd5ad;--red:#b3261e;--blue:#1f4e8c;--green:#386b2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f170f;--card:#3a2b1b;--ink:#f3dfc0;--btn:#4d3a24;--red:#ff7b6e;--blue:#80b4ff;--green:#8fd077}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1f170f;--card:#3a2b1b;--ink:#f3dfc0;--btn:#4d3a24;--red:#ff7b6e;--blue:#80b4ff;--green:#8fd077}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif}
-main{max-width:520px;margin:auto;padding:14px}
-h1,h2{font-family:Neucha,cursive;font-weight:400;margin:4px 0;line-height:1.1}
-h1{font-size:38px;transform:rotate(-2deg)}h2{font-size:25px;margin-top:14px}
-.c{background:var(--card);border:3px solid var(--ink);border-radius:4px 14px 6px 12px;padding:12px;margin-top:10px}
-.bar{height:12px;border:2px solid var(--ink);margin:2px 0 8px}.bar i{display:block;height:100%}
-button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;background:var(--btn);color:var(--ink);border:2px solid var(--ink);border-radius:8px 4px 10px 5px;font:inherit;cursor:pointer}
-.hero{display:block;width:100%;max-width:340px;margin:auto}
-.hero *{transform-box:fill-box}
-.body{transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
-.arm{transform-origin:0 0;animation:wave 1s ease-in-out infinite alternate}
-.l1 .body,.l2 .body{animation:walk .7s ease-in-out infinite}
-.l3 .body,.l4 .body{animation:jump 1.3s ease-in-out infinite}
-.l5 .body{animation:jump 2.5s ease-in-out infinite}
-.l6 .body{animation:fly 3s ease-in-out infinite}
-.halo{animation:glow 1.5s ease-in-out infinite alternate}
-@keyframes sway{50%{transform:rotate(5deg)}}
-@keyframes wave{to{transform:rotate(-35deg)}}
-@keyframes walk{25%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(10px) rotate(4deg)}}
-@keyframes jump{50%{transform:translateY(-10px)}}
-@keyframes fly{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-22px)}}
-@keyframes glow{from{opacity:.2}to{opacity:.7}}
-.hero.sick .body{animation:shake .35s linear infinite}
-.hero.sad .body{animation:droop 3s ease-in-out infinite}
-.hero.sick.sad .body{animation:shake .6s linear infinite}
-.drop{animation:drop 1s linear infinite}
-.pop{animation:pop 1s ease-in-out infinite alternate}
-@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-@keyframes droop{50%{transform:translateY(5px) scaleY(.96)}}
-@keyframes drop{to{transform:translateY(22px);opacity:0}}
-@keyframes pop{to{transform:translateY(-7px)}}
-.hero{border:3px solid var(--ink);border-radius:12px}
-.breath{transform-origin:50% 100%;animation:breath 2.2s ease-in-out infinite}
-.blink{transform-origin:50% 50%;animation:blink 4s infinite}
-.head{transform-origin:50% 100%;animation:nod 4.4s ease-in-out infinite}
-.cape,.flag{transform-origin:50% 0;animation:breath 1.6s ease-in-out infinite}
-.tw{animation:glow 1.3s infinite alternate}
-.rise{opacity:0;animation:rise 3s linear infinite}
-@keyframes breath{50%{transform:scale(1.025,1.015)}}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes nod{50%{transform:rotate(3deg)}}
-@keyframes rise{20%{opacity:.9}to{transform:translateY(-110px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
-button b{font-weight:600}
-nav{display:flex;gap:4px}nav button{text-align:center;padding:8px 2px;font-size:12px}
-button[aria-current]{background:var(--ink);color:var(--bg)}
-.party{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000b;color:#fff;text-align:center;padding:20px;cursor:pointer}
-.party h2{font-size:42px;color:#ffd54a;animation:zoom .7s cubic-bezier(.2,1.8,.4,1)}
-.party .cup{font-size:90px;animation:zoom 1s cubic-bezier(.2,1.8,.4,1)}
-.party i{position:absolute;top:-20px;width:9px;height:15px;animation:fall 2.5s linear infinite}
-.toast{position:fixed;z-index:20;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;padding:10px;text-align:center;background:var(--btn);border:3px solid var(--ink);border-radius:12px;pointer-events:none;animation:slide 2.5s both}
-@keyframes zoom{from{transform:scale(0) rotate(-20deg)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@keyframes slide{0%{transform:translateY(-150%);opacity:0}12%,85%{transform:none;opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.party *{animation:none!important}.party i{display:none}}button small{display:block}button:disabled{opacity:.45;cursor:default}
+:root{--bg:#b98d5c;--card:#d9b383;--ink:#2b1d10;--btn:#efd5ad;--red:#b3261e;--blue:#1f4e8c;--green:#386b2b;--muted:#705237;box-sizing:border-box;color-scheme:light}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 Rubik,system-ui,sans-serif}main{max-width:560px;margin:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}h1,h2,h3{font-family:Neucha,cursive;font-weight:400;line-height:1.1;margin:4px 0}h1{font-size:38px;transform:rotate(-2deg);margin:8px 4px 14px}h2{font-size:26px;margin:8px 0}h3{font-size:21px}.card{background:var(--card);border:3px solid var(--ink);border-radius:5px 14px 6px 12px;padding:12px;margin:10px 0}.hero{display:flex;align-items:center;gap:12px}.avatar{width:116px;height:126px;flex:0 0 116px;border:2px solid var(--ink);border-radius:12px;background:linear-gradient(#637d9a,#d4a66e);display:grid;place-items:center;font-size:66px;position:relative;overflow:hidden}.avatar:after{content:"";position:absolute;bottom:0;left:0;right:0;height:27px;background:#40352d}.avatar span{z-index:1;filter:drop-shadow(2px 2px 1px #0005)}.hero-info{min-width:0;flex:1}.muted,small{color:var(--muted)}.stats{display:grid;grid-template-columns:1fr;gap:5px;margin-top:10px}.statline{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}.bar{height:11px;border:2px solid var(--ink);margin:2px 0 5px;background:#ffffff40}.bar i{display:block;height:100%;transition:width .2s}.money{font-size:22px;font-weight:700}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}button{display:block;width:100%;text-align:left;margin-top:7px;padding:10px 11px;background:var(--btn);color:var(--ink);border:2px solid var(--ink);border-radius:8px 4px 10px 5px;font:inherit;cursor:pointer}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed}button b{display:block;font-weight:700}button small{display:block;font-size:11px;margin-top:2px}button.primary{background:var(--ink);color:var(--bg)}button.primary small{color:var(--bg)}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 9px}nav button{text-align:center;padding:8px 3px;font-size:12px;margin:0}button[aria-current]{background:var(--ink);color:var(--bg)}.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:20px;padding:2px 8px;font-size:11px;font-weight:600;margin:2px 3px 2px 0}.warning{border-color:#8c241c;background:#e8b39a}.good{border-color:#315d28;background:#b6cb91}.progress{height:8px;background:#0002;border:1px solid var(--ink);margin:5px 0}.progress i{display:block;height:100%;background:var(--green)}.event{border:3px solid var(--red);background:#e8b39a}.event button{background:#f4d9c5}.toast{position:fixed;z-index:10;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top));max-width:500px;margin:auto;background:var(--btn);border:3px solid var(--ink);border-radius:12px;padding:10px;text-align:center;animation:slide 2.6s both;pointer-events:none}.overlay{position:fixed;inset:0;z-index:15;background:#000b;display:grid;place-items:center;padding:18px;color:#fff;text-align:center}.overlay .panel{width:min(100%,460px);background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:14px;padding:18px}.overlay h2{font-size:34px}.overlay button{background:var(--ink);color:var(--bg)}.list p{border-bottom:1px dashed #0004;padding-bottom:7px}.dangerbar{height:9px;border:1px solid var(--ink);background:#0002}.dangerbar i{display:block;height:100%;background:var(--red)}.footer{font-size:11px;text-align:center;color:#50371f;margin:16px 0 4px}@keyframes slide{0%{transform:translateY(-150%);opacity:0}12%,85%{transform:none;opacity:1}100%{opacity:0}}@media(prefers-color-scheme:dark){body{color-scheme:dark;--bg:#1f170f;--card:#3a2b1b;--ink:#f3dfc0;--btn:#4d3a24;--red:#ff7b6e;--blue:#80b4ff;--green:#8fd077;--muted:#d0b38d}.overlay .panel{background:var(--card)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><main><h1>Дневники бомжа</h1><div id="g"></div></main>
+<body><main><h1>Дневники бомжа <small style="font:600 11px Rubik;vertical-align:middle">V2.0</small></h1><div id="app"></div><div class="footer">Каждая великая история начинается с очень плохого решения.</div></main>
 <script>
-const R=["Бомж"];
-// на каждой ступени: [название, работа, реплика]
-const L=[
-[["Бомж","Собирать бутылки","Звон стекла — звон монет."]],
-[["Попрошайка","Просить у метро","Бабушка дала мелочь и совет."],["Дворник","Мести двор","Двор чист, дворник нет."],["Уличный музыкант","Петь в переходе","Вам заплатили, чтобы вы замолчали."]],
-[["Курьер","Везти пиццу","Один кусочек никто не заметил."],["Хозяин ларька","Продавать шаурму","Секрет соуса лучше не знать."],["Блогер","Снимать «Жизнь на дне»","Миллион просмотров и три доната."]],
-[["Бизнесмен","Открывать точки","Шаурма теперь франшиза."],["Криминальный авторитет","Решать вопросы","Вас уважают даже голуби."],["Звезда шоу-бизнеса","Дать концерт","Переход помнит, с чего всё началось."]],
-[["Мэр","Перерезать ленточки","Открыта лавочка. Торжественно."],["Нефтяной магнат","Качать нефть","Пахнет деньгами и соляркой."],["Основатель культа","Вести проповедь","Паства несёт конверты."]],
-[["Президент","Править страной","Картонная коробка стала музеем."],["Техномагнат","Запускать ракеты","Ракета почти долетела."],["Теневой кукловод","Дёргать за нитки","Никто вас не видел, все слушаются."]],
-[["Владыка мира: мудрый император","Править миром","Человечество аплодирует."],["Владыка мира: повелитель ИИ","Отдавать приказы роботам","Роботы говорят «слушаюсь»."],["Владыка мира: король бомжей","Раздавать всем коробки","Равенство достигнуто."]]
+'use strict';
+const SAVE_KEY='bomzh',BACKUP_KEY='bomzh_backup',VERSION=2,MAX_LEVEL=6;
+const CAREERS=[
+ {id:'hobo',name:'Бомж',job:'Собирать бутылки',line:'Звон стекла — звон монет.',icon:'🧥',passive:'Поиск еды наносит на 10% меньше урона.',work:1,food:1,rest:1,unique:'scavenge'},
+ {id:'beggar',name:'Попрошайка',job:'Просить у метро',line:'Бабушка дала мелочь и совет.',icon:'🥫',passive:'Социальные события чаще заканчиваются помощью.',unique:'ask_help'},
+ {id:'janitor',name:'Дворник',job:'Мести двор',line:'Двор чист, дворник нет.',icon:'🧹',passive:'Работа приносит +10% денег и тратит на 2 сытости меньше.',work:1.1,workSatiety:-2,unique:'extra_shift'},
+ {id:'musician',name:'Уличный музыкант',job:'Играть в переходе',line:'Вам заплатили, чтобы вы замолчали.',icon:'🎸',passive:'При настроении от 60 доход работы +15%.',unique:'perform'},
+ {id:'courier',name:'Курьер',job:'Везти пиццу',line:'Один кусочек никто не заметил.',icon:'🛵',passive:'Работа приносит +15% денег, но тратит ещё 3 сытости.',work:1.15,workSatiety:3,unique:'rush_order'},
+ {id:'kiosk',name:'Хозяин ларька',job:'Продавать шаурму',line:'Секрет соуса лучше не знать.',icon:'🌯',passive:'Питание стоит на 20% дешевле.',food:.8,unique:'open_stall'},
+ {id:'blogger',name:'Блогер',job:'Снимать «Жизнь на дне»',line:'Миллион просмотров и три доната.',icon:'📱',passive:'Медиа-события дают больше репутации.',unique:'viral_video'},
+ {id:'business',name:'Бизнесмен',job:'Открывать точки',line:'Шаурма теперь франшиза.',icon:'💼',passive:'Плановое содержание дешевле на 20%.',maintenance:.8,unique:'branch'},
+ {id:'boss',name:'Криминальный авторитет',job:'Решать вопросы',line:'Вас уважают даже голуби.',icon:'🕶️',passive:'Аферы прибыльнее, но опасность растёт сильнее.',unique:'settle'},
+ {id:'star',name:'Звезда шоу-бизнеса',job:'Дать концерт',line:'Переход помнит, с чего всё началось.',icon:'🎤',passive:'Отдых приносит дополнительно 5 репутации.',unique:'concert'},
+ {id:'mayor',name:'Мэр',job:'Перерезать ленточки',line:'Открыта лавочка. Торжественно.',icon:'🏛️',passive:'При репутации 40+ содержание дешевле на 25%.',unique:'public_decision'},
+ {id:'oil',name:'Нефтяной магнат',job:'Качать нефть',line:'Пахнет деньгами и соляркой.',icon:'🛢️',passive:'Каждые 5 ходов дивиденд 0,25B.',unique:'drill'},
+ {id:'cult',name:'Основатель культа',job:'Вести проповедь',line:'Паства несёт конверты.',icon:'📿',passive:'Социальные решения дают +4 репутации.',unique:'gather'},
+ {id:'president',name:'Президент',job:'Править страной',line:'Картонная коробка стала музеем.',icon:'📜',passive:'Государственные угрозы слабее.',unique:'decree'},
+ {id:'tech',name:'Техномагнат',job:'Запускать ракеты',line:'Ракета почти долетела.',icon:'🚀',passive:'Автоматический актив приносит 0,15B раз в 5 ходов.',unique:'ai_project'},
+ {id:'puppet',name:'Теневой кукловод',job:'Дёргать за нитки',line:'Никто вас не видел, все слушаются.',icon:'🕹️',passive:'Раз в 10 ходов можно смягчить негативный исход.',unique:'shadow'},
+ {id:'emperor',name:'Мудрый император',job:'Править миром',line:'Человечество аплодирует.',icon:'👑',ending:'Власть и порядок',passive:'Империя стала символом власти.'},
+ {id:'ai',name:'Повелитель ИИ',job:'Отдавать приказы роботам',line:'Роботы говорят «слушаюсь».',icon:'🤖',ending:'Мир автоматизации',passive:'Миром управляет алгоритм.'},
+ {id:'king',name:'Король бомжей',job:'Раздавать всем коробки',line:'Равенство достигнуто.',icon:'📦',ending:'Королевство коробок',passive:'Каждый получил крышу над головой.'}
 ];
-const EV=[["Нашли купюру в старой куртке.",1,0,0,0],["Ливень! Вы промокли.",0,-10,-8,0],["Дворовый пёс признал вас вожаком.",0,0,15,0],["Просроченный кефир дал о себе знать.",0,-15,-5,-10],["Добрая повариха накормила борщом.",0,5,10,25],["Обокрали во сне.",-1,0,-10,0]];
-let s;const fresh=()=>({h:80,m:60,f:60,$:0,a:0,l:0,p:0,d:1,msg:"Утро. Коробка под мостом. Пора менять жизнь."});
-try{s=JSON.parse(localStorage.getItem("bomzh"))}catch(e){}s=s||fresh();
-const base=()=>Math.round(50*5**s.l),fmt=n=>Math.round(n).toLocaleString("ru")+" ₽",cl=v=>Math.max(0,Math.min(100,v));
-// действия: название, описание, цена, доход, здоровье, настроение, сытость, авторитет
-function acts(){const b=base(),j=L[s.l][s.p];return[
-[j[1],"Доход и авторитет",0,b,-4,-7,-12,10,j[2]],
-["Рискованная афера","50%: тройной куш, иначе травма",0,0,0,0,-10,0,""],
-["Рыться в мусорке","Бесплатная еда, вредно",0,0,-8,-6,25,0,"Почти свежий беляш."],
-["Нормально поесть","Сытость и настроение",b*.4,0,3,8,45,0,"Горячий обед. Жизнь прекрасна."],
-["Поспать","Здоровье и настроение",0,0,14,10,-15,0,"Вам снилась корона."],
-["Лечиться","Много здоровья",b*.7,0,40,0,0,0,"Врач сказал: жить будете."],
-["Отдохнуть с друзьями","Много настроения",b*.3,0,-3,35,-8,0,"Костёр, гитара, байки."],
-["Заняться саморазвитием","Много авторитета",b*.5,0,0,-5,-10,18,"Прочитали книгу из макулатуры."]]}
-const rent=()=>Math.round(base()*(.8+s.d/200));
-// исход: [деньги (доля дохода), здоровье, настроение, сытость, авторитет, текст]; два исхода = случайность 50/50
-const CH=[
-["Вы нашли чужой кошелёк.",["Вернуть хозяину",[0,0,15,0,12,"Вас назвали честнейшим человеком."]],["Забрать себе",[2,0,0,0,0,"Деньги ваши!"],[-1,-20,-20,0,-10,"Поймали. Штраф и синяки."]]],
-["Незнакомец предлагает «верное дело».",["Вложиться",[3,0,15,0,5,"Дело выгорело!"],[-2,0,-25,0,-5,"Незнакомец исчез с деньгами."]],["Отказаться",[0,0,-3,0,3,"Осторожность тоже капитал."]]],
-["Бездомный пёс просит еды.",["Поделиться",[0,0,25,-20,5,"Пёс счастлив, вы тоже."]],["Пройти мимо",[0,0,-12,0,0,"Взгляд пса не выходит из головы."]]],
-["Вам предлагают сомнительный шашлык бесплатно.",["Съесть",[0,5,10,40,0,"Обошлось, и даже вкусно."],[0,-30,-10,10,0,"Отравление!"]],["Не рисковать",[0,0,-5,-5,0,"Желудок благодарен."]]],
-["Журналист хочет снять о вас сюжет.",["Дать интервью",[1,0,10,0,20,"Вы герой вечерних новостей."],[0,0,-25,0,-15,"Всё переврали. Позор."]],["Прогнать",[0,0,5,0,0,"Тишина дороже."]]]];
-function choose(k){const o=CH[s.ev][k+1],r=o.length>2&&Math.random()<.5?o[2]:o[1];
-s.$=Math.max(0,s.$+r[0]*base());s.h=cl(s.h+r[1]);s.m=cl(s.m+r[2]);s.f=cl(s.f+r[3]);s.a=Math.max(0,s.a+r[4]);s.msg=r[5];s.ev=null;draw()}
-// подстава: [текст, урон здоровью, на сколько уровней откат (9 = в самое начало), вес]
-const TR=[["Вас избили в тёмном переулке.",45,0],["Отравили на банкете!",55,0],["Партнёр переписал всё на себя.",15,1],["Компромат в новостях!",10,2],["Крупная облава: вас арестовали.",30,2],["Предательство века: у вас отнимают всё!",25,9]];
-const PAY=200000;
-function trap(pay){const t=TR[s.trap];if(pay){if(s.$<PAY)return;s.$-=PAY;s.msg="Вы откупились и остались при своём."}
-else{s.h=cl(s.h-(s.dog&&s.trap==0?t[1]/2:t[1]));s.m=cl(s.m-25);if(t[2]&&s.l){s.l=Math.max(0,s.l-t[2]);s.p=0;s.q=0;s.a=0}
-if(t[2]==9){s.$=0;s.d=1;s.dog=false;s.log=[];s.td=0;s.rd=0;s.q=0;s.a=0;s.msg="Вы потеряли всё. Снова коробка под мостом, игра начинается заново."}else s.msg="Подстава удалась. Придётся подниматься."}
-s.trap=null;draw()}
-function act(i){const x=acts()[i];if(s.$<x[2])return;let[, ,c,inc,h,m,f,a,msg]=x;
-if(i==1){if(Math.random()<.5){inc=base()*3;a=8;msg="Афера удалась!"}else{h=-25;m=-20;msg="Вас раскусили и побили."}}
-if(s.dog){m+=3;f-=2}s.$+=inc*INC()-c;s.h+=h;s.m+=m;s.f+=f;s.a+=a;s.d++;
-if(Math.random()<.18){const e=EV[Math.random()*EV.length|0];s.$=Math.max(0,s.$+e[1]*base()*.6);s.h+=e[2];s.m+=e[3];s.f+=e[4];msg+=" "+e[0]}
-if(s.d-(s.rd||0)>5&&Math.random()<.12*K()&&s.l<L.length-1){s.rd=s.d;const r=rent();if(s.$>=r){s.$-=r;msg+=" Расходы оплачены: "+fmt(r)+"."}else{s.$=0;s.m-=20;if(s.l){s.l--;s.p=0;s.a=0;s.q=0;msg+=" Нечем платить! Вы скатились на ступень ниже."}else{s.h-=15;msg+=" Нечем платить! Вас выгнали из-под моста."}}}
-if(s.l<L.length-1&&s.d-(s.td||0)>8&&Math.random()<.08*K()){s.td=s.d;let k=Math.random()*TR.length|0;if(!s.l&&TR[k][2])k&=1;s.trap=k}
-if(Math.random()<.1)s.ev=Math.random()*CH.length|0;
-if(s.f<=0){s.h-=15;msg+=" Голод подтачивает здоровье!"}if(s.m<=0){s.h-=10;msg+=" Тоска губит вас!"}
-s.h=cl(s.h);s.m=cl(s.m);s.f=cl(s.f);s.msg=msg;draw()}
-// два промежуточных достижения на каждой ступени
-const Q=[["Раздобыть тёплую куртку","Занять лучшую теплотрассу"],["Восстановить паспорт","Снять комнату"],["Купить первый костюм","Нанять помощника"],["Купить чёрный лимузин","Завести связи наверху"],["Выиграть громкое дело","Собрать свою команду"],["Купить остров","Подписать мировой договор"]];
-function party(t,big){document.querySelectorAll(".party,.toast").forEach(e=>e.remove());
-const d=document.createElement("div");d.className=big?"party":"toast";d.setAttribute("role","status");
-if(big){let c="";for(let i=0;i<60;i++)c+=`<i style="left:${Math.random()*100}%;background:hsl(${i*47%360} 90% 60%);animation-delay:${-Math.random()*2.5}s"></i>`;
-d.innerHTML=c+`<div><div class="cup">${s.l==L.length-1?"👑":"🏆"}</div><h2>Новый уровень!</h2><h2>${t}</h2><div>Нажмите, чтобы продолжить</div></div>`;d.onclick=()=>d.remove()}
-else d.innerHTML=`${ICONS[s.l*2+s.q-1]} <b>Достижение!</b><br>${t}`;
-document.body.appendChild(d);setTimeout(()=>d.remove(),big?5000:2500)}
-function step(){const c=base()*3,q=s.q||0;if(q>1||s.$<c||s.a<40)return;s.$-=c;s.a=0;s.q=q+1;s.m=cl(s.m+15);s.msg="Достижение: "+Q[s.l][q]+"! 🏅";draw();party(Q[s.l][q])}
-function up(p){const need=base()*6;if((s.q||0)<2||s.$<need||s.a<60)return;s.q=0;s.$-=need;s.a=0;s.l++;s.p=p;s.m=cl(s.m+25);s.msg="Новый статус: "+L[s.l][p][0]+"!";draw();party(L[s.l][p][0],true)}
-function reset(){const df=s.df;s=fresh();s.df=df;tab=0;draw()}
-const bar=(n,v,c)=>`${n}: ${Math.round(v)}<div class="bar"><i style="width:${v}%;background:var(--${c})"></i></div>`;
-// возраст растёт с каждой ступенью и каждые 10 дней
-const age=()=>18+s.l*7+Math.floor((s.d-1)/10);
-const ITEMS=[["🍾"],["🥫","🧹","🎸"],["🍕","🌯","📱"],["💼","🔫","🎤"],["✂️","🛢️","📿"],["📜","🚀","🕹️"],["🌍","🤖","📦"]];
-function hero(){const a=age(),l=s.l,sick=s.h<35,sad=s.m<35,hungry=s.f<35,happy=s.m>75&&!sick&&!hungry;
-const coat=["#6b6252","#d97a1f","#2f7d6d","#34405c","#5b3a78","#1c2740","#a3172b"][l],hair=a<45?"#4a2c14":a<60?"#8d8d8d":"#eee",skin=sick?"#a9c488":"#f0bd92";
-const sky=[["#141b33","#4a3b55"],["#5d7690","#c7b9a5"],["#4f9fd8","#ffe0ae"],["#283a6b","#f08a5d"],["#3b1f5c","#e76f8a"],["#06122e","#2d5d9f"],["#4a1608","#ffc94d"]][l];
-const T=(x,y,t,c="pop",z=22)=>`<text class="${c}" x="${x}" y="${y}" font-size="${z}">${t}</text>`;
-const P=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-const E=(x,y,rx,ry,c,x2="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" ${x2}/>`;
-let bg=`<rect width="200" height="190" fill="url(#sky)"/>`;
-if(l==0||l>4)for(let i=0;i<18;i++)bg+=E(i*47%196+2,i*29%80+5,1.2,1.2,"#fff",`class="tw" style="animation-delay:${i%7*.3}s"`);
-bg+=E(166,30,14,14,l==0?"#e8e6d0":"#ffe08a");
-[60,90,50,105,70,95,55].forEach((h,i)=>{const x=i*30-4;bg+=`<rect x="${x}" y="${160-h}" width="27" height="${h}" fill="#000" opacity=".28"/>`;for(let y=168-h;y<148;y+=14)bg+=`<rect x="${x+6}" y="${y}" width="5" height="6" fill="#ffd978" opacity="${(i+y)%3?.7:.15}"/>`});
-bg+=`<rect y="160" width="200" height="30" fill="${l<2?"#4b4038":l<5?"#6b5a52":"#7a1f2b"}"/>`;
-if(l==0)bg+=`<path d="M8 172V135L40 126L58 140V172Z" fill="#a87c4c"/>`+P("M8 135L40 145L58 140M40 145V172","#6e4d2b",2);
-if(l>4)bg+=P("M16 160V45M184 160V45","#ffd54a",5)+`<path class="flag" d="M18 46h26l-7 10 7 10H18ZM182 46h-26l7 10-7 10h26Z" fill="#c4202e"/>`;
-let fx=(sick?T(14,105,"🤒"):"")+(sad?T(80,24,"🌧️","pop",34)+T(83,74,"💧","drop",10)+T(108,74,"💧","drop",10):"")+(hungry?E(170,62,23,19,"#fff")+E(141,77,4,4,"#fff")+T(157,70,"🍗")+T(30,135,"урр…","pop",14):"")+(happy?T(36,62,"🎵")+T(150,105,"✨"):"");
-if(l>2)for(let i=0;i<7;i++)fx+=T(12+i*28,150,l>4?"✨":"💵","rise",11).replace('class','style="animation-delay:'+i*.45+'s" class');
-const eye=x=>E(x,51,5,4,"#fff")+E(x,51.5,2.6,2.8,"#26180e")+E(x+1,50,.9,.9,"#fff");
-const mouth=s.m>40?"M91 63Q100 71 109 63":"M92 68Q100 61 108 68";
-return `<svg class="hero l${l}${sick?" sick":""}${sad?" sad":""}" viewBox="0 0 200 190" role="img" aria-label="${L[l][s.p][0]}, возраст ${a}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="shade"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".4"/></linearGradient></defs>
-${bg}${l==6?E(100,88,70,74,"#ffe27a",'class="halo"'):""}${E(100,179,40,6,"#000",'opacity=".35"')}<g class="body">
-${l>4?`<path class="cape" d="M82 82Q56 130 50 170Q100 158 150 170Q144 130 118 82Z" fill="${l==6?"#c4142a":"#20202c"}"/>`:""}
-${P("M90 132L86 172M110 132L114 172","#252a38",13)}${E(82,175,12,6,"#1a120c")}${E(118,175,12,6,"#1a120c")}
-<g class="breath">${P("M82 90Q66 104 66 123",coat,12)}${E(66,128,6,6,skin)}
-<path id="torso" d="M78 86Q80 74 100 74T122 86L127 138Q100 147 73 138Z" fill="${coat}"/><path d="M78 86Q80 74 100 74T122 86L127 138Q100 147 73 138Z" fill="url(#shade)"/>
-${l==0?`<path d="M81 108h15v14H81zM106 122h13v10h-13z" fill="#b59564"/>`+P("M88 78l8 14M112 78l-5 18","#3d372c",2):l==1||l==2?P("M100 80V141","#fff8",2):`<path d="M89 76L100 100L111 76Z" fill="#fff"/><path d="M100 80l-5 24 5 8 5-8Z" fill="#ffd54a"/>`+P("M89 76L96 112M111 76L104 112","#0005",4)}
-<g class="arm">${P("M118 89Q136 94 146 108",coat,12)}${E(149,111,6,6,skin)}<text x="139" y="115" font-size="27">${ITEMS[l][s.p]}</text></g></g>
-<g class="head"><rect x="93" y="66" width="14" height="12" fill="${skin}"/>${E(76,52,4,6,skin)}${E(124,52,4,6,skin)}${E(100,50,24,26,skin)}
-<path d="M75 50Q70 20 101 21Q130 22 125 50Q121 34 111 33Q95 43 80 36Z" fill="${hair}"/>
-${l==0||a>=50?`<path d="M78 58Q79 ${a>=60?108:89} 100 ${a>=60?106:88}T122 58Q111 66 100 57Q89 66 78 58Z" fill="${hair}"/>`:""}
-<g class="blink">${eye(91)}${eye(109)}</g>${P(sad?"M85 45L96 41M104 41L115 45":"M85 42Q91 39 96 43M104 43Q109 39 115 42",a<60?"#3a2412":"#ddd",2.5)}
-${P("M100 52l-3 7h5","#b9805a",2)}${P(mouth,"#8a2b2b",3)}${happy?E(83,60,5,3,"#e8707099")+E(117,60,5,3,"#e8707099"):""}
-${l==6?`<path d="M78 29V5l11 11 11-15 11 15 11-11v24Z" fill="#ffd54a" stroke="#8a6500" stroke-width="2"/>`+E(100,22,3,4,"#d21f3c")+E(87,23,2,3,"#2a6fdb")+E(113,23,2,3,"#2a6fdb"):""}</g></g>${dogSvg()}${fx}${badges()}</svg>`}
-// значки всех полученных достижений; последнее крупно показывается в углу
-const ICONS=["🧥","♨️","🪪","🛏️","👔","🧑‍💼","🚘","🤝","⚖️","👥","🏝️","🕊️"];
-function badges(){const n=Math.min(ICONS.length,s.l*2+(s.q||0));if(!n)return"";
-let o=ICONS.slice(0,n).map((c,i)=>`<circle cx="${11+i*16}" cy="11" r="8" fill="#ffd54a"/><text x="${11+i*16}" y="15" font-size="10" text-anchor="middle">${c}</text>`).join("");
-if(s.q)o+=`<g class="pop"><circle cx="27" cy="45" r="19" fill="#fff" stroke="#ffd54a" stroke-width="4"/><text x="27" y="53" font-size="22" text-anchor="middle">${ICONS[n-1]}</text></g>`;
-return o}
-// пока игрока нет: голод, тоска, потеря авторитета и статуса
-function idle(){const now=Date.now(),h=Math.max(0,(now-(s.t||now))/36e5);s.t=now;if(!h||s.h<=0)return;
-const x=h*K();const starve=Math.max(0,x-s.f/4);s.f=cl(s.f-x*4);s.m=cl(s.m-x*2);s.a=Math.max(0,Math.round(s.a-x*1.5));s.h=cl(s.h-starve*3);
-s.away=(s.away||0)+x;let down=0;while(s.away>=24){s.away-=24;if(s.l){s.l--;s.p=0;s.q=0;down++}}
-if(h>=1)s.msg="Вас не было "+Math.floor(h)+" ч. "+(s.h<=0?"Герой умер от голода.":"Герой проголодался и заскучал, авторитет упал."+(down?" Деградация: минус ступеней "+down+".":""))}
-// пёс: берётся один раз, каждый ход +3 настроения и −2 сытости
-function dog(){const c=base();if(s.dog||s.$<c)return;s.$-=c;s.dog=true;s.m=cl(s.m+20);s.msg="Теперь у вас есть пёс Шарик. 🐕";draw()}
-const dogSvg=()=>s.dog?'<g class="pop"><text x="22" y="178" font-size="34">🐕</text></g>':"";
-function note(){s.log=s.log||[];if(!s.log.length||s.log[0][0]!=s.d||s.log[0][1]!=s.msg)s.log.unshift([s.d,s.msg]);s.log.length=Math.min(s.log.length,40)}
-const diary=()=>`<div class="c"><h2>Дневник героя</h2>${s.log.map(e=>`<p><b>День ${e[0]}.</b> ${e[1]}</p>`).join("")}</div>`;
-// инструкция: у новичка раскрыта и стоит сверху
-const rules=()=>`<div class="c"><h2>Как играть</h2>
-<p><b>Цель:</b> пройти путь от бомжа до владыки мира.</p>
-<p><b>Шкалы:</b> здоровье, настроение и сытость. Пустая сытость или настроение бьют по здоровью. Здоровье 0 — конец игры.</p>
-<p><b>Рост:</b> работа даёт деньги и авторитет. Получите два достижения, затем выберите, кем стать.</p>
-<p><b>Опасности:</b> внезапные расходы и подставы могут сбросить вниз. От подставы можно откупиться за 200 000 ₽.</p>
-<p><b>Не пропадайте:</b> без вас герой голодает, скучает, теряет статус и может умереть.</p></div>`;
-function hint(){const q=s.q||0,c=base()*(q<2?3:6),a=q<2?40:60;
-if(s.trap!=null||s.ev!=null)return"Сначала сделайте выбор ниже.";
-if(s.h<35)return"Здоровье на исходе: поспите или подлечитесь.";
-if(s.f<35)return"Герой голоден: поешьте. Если нет денег, есть мусорка.";
-if(s.m<35)return"Тоска: отдохните с друзьями или поспите.";
-if(s.l==L.length-1)return"Вы на вершине. Можно начать другим путём.";
-if(s.a<a)return"Нужен авторитет: работайте или займитесь саморазвитием.";
-if(s.$<c)return"Копите деньги: нужно "+fmt(c)+". Оставьте запас на расходы.";
-return q<2?"Можно получить достижение!":"Пора на повышение: выберите, кем стать."}
-// меню и сложность: множитель опасностей и дохода
-let tab=s.d==1?2:0,sure=false;
-const DF=[["Лёгкая",.5,1.3,"реже беды, доход выше"],["Обычная",1,1,"как задумано"],["Жёсткая",1.7,.8,"чаще беды, доход ниже"]];
-const diff=()=>DF[s.df==null?1:s.df],K=()=>diff()[1],INC=()=>diff()[2];
-function go(i){tab=i;sure=false;draw();scrollTo(0,0)}
-function level(i){s.df=i;draw()}
-function wipe(){if(!sure){sure=true;draw();return}sure=false;reset()}
-const settings=()=>`<div class="c"><h2>Сложность</h2>${DF.map((d,i)=>`<button ${diff()==d?'aria-current="page"':""} onclick="level(${i})"><b>${d[0]}</b><small>${d[3]}</small></button>`).join("")}</div><button onclick="wipe()"><b>${sure?"Точно? Нажмите ещё раз, прогресс пропадёт":"Начать игру заново"}</b></button>`;
-function draw(){note();s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}
-const need=base()*6,q=s.q||0,top=s.l==L.length-1;
-let o=`<div class="c"><h2 style="margin:0 0 8px">${L[s.l][s.p][0]}</h2>${hero()}<div style="text-align:center;margin-bottom:8px"><b>Возраст: ${age()}</b></div>${bar("❤️ Здоровье",s.h,"red")}${bar("🙂 Настроение",s.m,"blue")}${bar("🍞 Голод (сытость)",s.f,"green")}<b>${fmt(s.$)}</b>, день ${s.d}, авторитет ${s.a}${s.l<L.length-1?`<div>Расходы ${fmt(rent())} могут нагрянуть внезапно</div>`:""}</div><div class="c" aria-live="polite">${s.msg}</div>${s.h>0?`<div class="c">💡 ${hint()}</div>`:""}`;
-if(s.h<=0)o+=`<h2>Игра окончена</h2><button onclick="reset()">Начать заново</button>`;
-else if(s.trap!=null){const t=TR[s.trap];o+=`<h2 style="color:var(--red)">⚠️ ${t[0]}</h2><button ${s.$<PAY?"disabled":""} onclick="trap(true)"><b>Заплатить ${fmt(PAY)} и остаться</b></button><button onclick="trap(false)"><b>Принять удар</b><small>Здоровье −${t[1]}${t[2]==9?", всё сначала":t[2]&&s.l?", уровней вниз: "+Math.min(t[2],s.l):""}</small></button>`}
-else if(s.ev!=null)o+=`<h2>${CH[s.ev][0]}</h2>`+CH[s.ev].slice(1).map((c,k)=>`<button onclick="choose(${k})"><b>${c[0]}</b></button>`).join("");
-else{if(top)o+=`<h2>Победа! Мир ваш за ${s.d} дней 👑</h2><button onclick="reset()">Пройти другим путём</button>`;
-else if(q<2){o+=`<h2>Достижение ${q+1} из 2</h2><button ${s.$<base()*3||s.a<40?"disabled":""} onclick="step()"><b>${Q[s.l][q]}</b><small>Нужно ${fmt(base()*3)} и 40 авторитета</small></button>`}else{o+=`<h2>Кем стать дальше</h2><div>Нужно ${fmt(need)} и 60 авторитета</div>`+L[s.l+1].map((j,i)=>`<button ${s.$<need||s.a<60?"disabled":""} onclick="up(${i})"><b>${j[0]}</b></button>`).join("")}
-o+=`<h2>Что делать</h2>`+acts().map((x,i)=>`<button ${s.$<x[2]?"disabled":""} onclick="act(${i})"><b>${x[0]}</b><small>${x[1]}${x[2]?", "+fmt(x[2]):""}${i==0?", +"+fmt(x[3]):""}</small></button>`).join("")}
-if(s.h>0&&!s.dog)o+=`<button ${s.$<base()?"disabled":""} onclick="dog()"><b>🐕 Приютить пса</b><small>${fmt(base())}: настроение растёт, в драке защитит, но ест вашу еду</small></button>`;
-const nav=`<nav>${["🎮 Игра","📖 Дневник","❓ Правила","⚙️ Настройки"].map((n,i)=>`<button ${tab==i?'aria-current="page"':""} onclick="go(${i})">${n}</button>`).join("")}</nav>`;
-o=nav+(tab==1?diary():tab==2?rules()+`<button onclick="go(0)"><b>К игре</b></button>`:tab==3?settings():o);document.getElementById("g").innerHTML=o}
-idle();draw();
-document.addEventListener("visibilitychange",()=>{if(document.hidden){s.t=Date.now();try{localStorage.setItem("bomzh",JSON.stringify(s))}catch(e){}}else{idle();draw()}});
-</script>
-</body>
-</html>
+const STAGES=[['Бомж'],['Попрошайка','Дворник','Уличный музыкант'],['Курьер','Хозяин ларька','Блогер'],['Бизнесмен','Криминальный авторитет','Звезда шоу-бизнеса'],['Мэр','Нефтяной магнат','Основатель культа'],['Президент','Техномагнат','Теневой кукловод'],['Мудрый император','Повелитель ИИ','Король бомжей']];
+const MILESTONES=[
+ [{id:'coat',name:'Тёплая куртка',icon:'🧥',effect:'Холодные происшествия наносят на 50% меньше урона.'},{id:'bed',name:'Надёжное место для сна',icon:'♨️',effect:'Офлайн-усталость настроения снижена на 25%.'}],
+ [{id:'passport',name:'Паспорт',icon:'🪪',effect:'Снижает опасность на 5 и открывает легальные решения.'},{id:'room',name:'Комната',icon:'🛏️',effect:'Офлайн-потеря сытости снижена на 25%.'}],
+ [{id:'suit',name:'Первый костюм',icon:'👔',effect:'+5% к доходу работы.'},{id:'assistant',name:'Помощник',icon:'🧑‍💼',effect:'Содержание дешевле на 10%.'}],
+ [{id:'car',name:'Чёрный лимузин',icon:'🚘',effect:'Раз в 8 ходов снижает опасность на 8.'},{id:'contacts',name:'Связи наверху',icon:'🤝',effect:'Открывает дополнительную контрмеру в угрозах.'}],
+ [{id:'case',name:'Выигранное дело',icon:'⚖️',effect:'Снижает опасность на 10.'},{id:'team',name:'Своя команда',icon:'👥',effect:'Содержание дешевле на 15%.'}],
+ [{id:'island',name:'Собственный остров',icon:'🏝️',effect:'Пассивный доход 0,1B раз в 5 ходов.'},{id:'treaty',name:'Мировой договор',icon:'🕊️',effect:'Открывает финальный дипломатический путь.'}]
+];
+const DIFF={EASY:{name:'Лёгкая',hazard:.75,wear:.85},NORMAL:{name:'Обычная',hazard:1,wear:1},HARD:{name:'Жёсткая',hazard:1.25,wear:1.15}};
+const clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)),cl=clamp,money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽',B=l=>Math.round(50*5**l),pick=a=>a[Math.floor(Math.random()*a.length)];
+function fresh(difficulty='NORMAL'){return{schemaVersion:VERSION,status:'ACTIVE',difficulty,player:{health:80,mood:60,satiety:60,money:0},progress:{level:0,professionId:'hobo',reputation:0,milestoneIndex:0},careerHistory:[],inventory:[],pet:null,danger:0,debt:0,turnCount:0,gameDay:1,pendingEvent:null,log:[],lastSeenAt:Date.now(),lastMaintenance:0,stats:{events:0,work:0,actions:0},sandbox:false,toast:null};}
+let s,tab='game',confirmReset=false,returnSummary=null;
+function validSave(x){return x&&x.schemaVersion===VERSION&&['ACTIVE','EVENT_PENDING','GAME_OVER','VICTORY','SANDBOX'].includes(x.status)&&x.player&&Number.isInteger(x.progress?.level)&&x.progress.level>=0&&x.progress.level<=6&&CAREERS.some(c=>c.id===x.progress.professionId)&&['health','mood','satiety','money'].every(k=>Number.isFinite(x.player[k]));}
+function normalize(x){const n=fresh(x.difficulty in DIFF?x.difficulty:'NORMAL');return{...n,...x,player:{...n.player,...x.player,health:clamp(x.player.health),mood:clamp(x.player.mood),satiety:clamp(x.player.satiety),money:Math.max(0,x.player.money)},progress:{...n.progress,...x.progress},careerHistory:Array.isArray(x.careerHistory)?x.careerHistory:[],inventory:Array.isArray(x.inventory)?x.inventory:[],log:Array.isArray(x.log)?x.log.slice(0,60):[],stats:{...n.stats,...x.stats}};}
+function migrateOld(x){if(!x||typeof x!=='object')return null;const level=clamp(Number(x.l)||0,0,6),prof=CAREERS.find(c=>c.name===STAGES[level][Math.min(2,Number(x.p)||0)])||CAREERS.find(c=>c.name===STAGES[level][0])||CAREERS[0];return{...fresh('NORMAL'),player:{health:clamp(Number(x.h)||80),mood:clamp(Number(x.m)||60),satiety:clamp(Number(x.f)||60),money:Math.max(0,Number(x.$)||0)},progress:{level,professionId:prof.id,reputation:Math.max(0,Number(x.a)||0),milestoneIndex:clamp(Number(x.q)||0,0,2)},turnCount:Math.max(0,(Number(x.d)||1)-1),gameDay:Math.max(1,Number(x.d)||1),pet:x.dog?{care:45}:null,difficulty:x.df===0?'EASY':x.df===2?'HARD':'NORMAL',log:Array.isArray(x.log)?x.log.map(e=>({day:e[0],text:e[1]})):[],lastSeenAt:Number(x.t)||Date.now(),status:Number(x.h)<=0?'GAME_OVER':'ACTIVE'};}
+function save(){s.lastSeenAt=Date.now();try{const old=localStorage.getItem(SAVE_KEY);if(old)localStorage.setItem(BACKUP_KEY,old);localStorage.setItem(SAVE_KEY,JSON.stringify(s));}catch(e){console.warn('Save failed',e)}}
+function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const x=JSON.parse(raw);if(validSave(x))return normalize(x);const migrated=migrateOld(x);if(migrated){localStorage.setItem(BACKUP_KEY,raw);return migrated;}}}catch(e){console.warn('Save invalid',e)}try{const b=JSON.parse(localStorage.getItem(BACKUP_KEY));if(validSave(b))return normalize(b);}catch(e){}return fresh();}
+s=load();
+const prof=()=>CAREERS.find(c=>c.id===s.progress.professionId)||CAREERS[0],level=()=>s.progress.level,base=()=>B(level()),has=id=>s.inventory.includes(id),difficulty=()=>DIFF[s.difficulty]||DIFF.NORMAL;
+function addLog(text){s.log.unshift({day:s.gameDay,turn:s.turnCount,text});s.log=s.log.slice(0,60);s.toast=text;}
+function setStatus(){if(s.player.health<=0){s.player.health=0;s.status='GAME_OVER';addLog('Здоровье закончилось. Это поражение, но история героя сохранена.');}}
+function spend(cost){if(s.player.money+1e-6<cost)return false;s.player.money-=cost;return true;}
+function income(amount){let x=amount;if(s.debt>0){const pay=Math.min(s.debt,x*.25);s.debt-=pay;x-=pay;}s.player.money+=x;}
+function maintenanceCost(){let m=.1*base();if(prof().maintenance)m*=prof().maintenance;if(has('assistant'))m*=.9;if(has('team'))m*=.85;if(level()===4&&s.progress.reputation>=40)m*=.75;return Math.round(m);}
+function dueMaintenance(){return Math.max(0,7-(s.turnCount-s.lastMaintenance));}
+function applyThresholds(){if(s.player.satiety<=0)s.player.health-=8*difficulty().wear;if(s.player.mood<=0)s.player.health-=4*difficulty().wear;setStatus();}
+function passiveTurn(){if(s.pet){s.pet.care=cl(s.pet.care-4);if(s.pet.care>=40&&s.turnCount%5===0)s.player.mood=cl(s.player.mood+4);}if(s.turnCount>0&&s.turnCount%5===0){if(level()===5&&prof().id==='oil')income(.25*base());if(level()===5&&prof().id==='tech')income(.15*base());if(has('island'))income(.1*base());}if(has('car')&&s.turnCount%8===0)s.danger=cl(s.danger-8);}
+function actionEffects(id){const p=s.player,c=prof();let cost=0,rep=0,msg='',danger=0;
+ switch(id){case'work':{let mult=c.work||1;if(c.id==='musician'&&p.mood>=60)mult*=1.15;if(has('suit'))mult*=1.05;income(base()*mult);p.health-=8*difficulty().wear;p.mood-=8*difficulty().wear;p.satiety-=16+(c.workSatiety||0);rep=10;msg=c.line;s.stats.work++;break;}
+ case'food':cost=.5*base()*(c.food||1);if(!spend(cost))return'Недостаточно денег на питание.';p.mood+=5;p.satiety+=35;msg='Горячая еда. Даже голуби смотрят с уважением.';break;
+ case'sleep':p.health+=8;p.mood+=5;p.satiety-=20;msg='Вы немного восстановились. Коробка одобрительно скрипнула.';break;
+ case'scavenge':p.health-=16*(c.id==='hobo'?.9:1);p.mood-=14;p.satiety+=22;msg='В мусорке обнаружен ужин, а также философский вопрос о жизни.';break;
+ case'heal':cost=.6*base();if(!spend(cost))return'Не хватает денег на лечение.';p.health+=35;msg='Врач сказал: жить будете. Счёт тоже живой.';break;
+ case'rest':cost=.25*base();if(!spend(cost))return'Не хватает денег на отдых.';p.health-=2;p.mood+=25;p.satiety-=10;if(c.id==='star')rep+=5;s.danger=cl(s.danger-3);msg='Отдых пошёл на пользу. Почти культурная жизнь.';break;
+ case'study':cost=.5*base();if(!spend(cost))return'Не хватает денег на саморазвитие.';p.mood-=5;p.satiety-=10;rep+=18;msg='Вы прочитали книгу. Теперь знаете, что ничего не знаете.';break;
+ case'feedpet':if(!s.pet)return'У вас пока нет питомца.';cost=.1*base();if(!spend(cost))return'Не хватает денег на корм.';s.pet.care=cl(s.pet.care+60);p.mood+=3;msg='Шарик сыт и доволен.';break;
+ case'ask_help':p.mood-=5;const donation=Math.random()<.65?base()*.7:0;income(donation);rep+=donation?5:0;msg=donation?'Нашёлся добрый человек.':'Сегодня люди торопятся и смотрят в телефон.';break;
+ case'extra_shift':income(base()*1.5);p.health-=14;p.mood-=10;p.satiety-=22;rep+=12;danger+=3;msg='Дополнительный участок принёс деньги и боль в пояснице.';break;
+ case'perform':{const success=Math.random()<.7;p.mood+=success?12:-5;p.satiety-=8;income(success?base()*1.2:base()*.25);rep+=success?8:2;msg=success?'Публика аплодировала и оставила деньги.':'Сегодня публика оказалась в режиме экономии.';break;}
+ case'rush_order':{const ok=Math.random()<.65;income(ok?base()*2:base()*.4);p.health-=ok?5:18;p.satiety-=20;danger+=ok?4:10;rep+=ok?8:0;msg=ok?'Срочный заказ доставлен. Чаевые пахнут победой.':'Опоздали, клиент устроил скандал.';break;}
+ case'open_stall':cost=base()*2;if(!spend(cost))return'Нужно '+money(cost)+' на новую точку.';income(base()*.45);rep+=10;msg='Новая точка открыта. Шаурма расширяет империю.';break;
+ case'viral_video':{const ok=Math.random()<.55;income(ok?base()*2.5:0);rep+=ok?18:-4;p.mood+=ok?8:-12;danger+=ok?2:8;msg=ok?'Ролик залетел. Комментарии уже требуют второй сезон.':'Ролик увидели три человека, один из них вы.';break;}
+ case'branch':cost=base()*2.5;if(!spend(cost))return'Нужно '+money(cost)+' на филиал.';income(base()*.8);rep+=12;msg='Филиал заработал. Теперь у вас две проблемы вместо одной.';break;
+ case'settle':{const ok=Math.random()<.6;income(ok?base()*2:base()*.2);rep+=ok?12:0;danger+=ok?15:8;p.mood-=ok?2:18;msg=ok?'Вопрос решён. Все сделали вид, что так и было.':'Переговоры прошли не по плану.';break;}
+ case'concert':income(base()*1.8);p.mood+=14;p.satiety-=12;rep+=15;danger+=3;msg='Концерт собрал публику и пару очень громких поклонников.';break;
+ case'public_decision':cost=base()*.4;if(!spend(cost))return'Не хватает бюджета на решение.';rep+=15;s.danger=cl(s.danger-12);msg='Вы приняли решение и снизили общественное напряжение.';break;
+ case'drill':cost=base()*1.5;if(!spend(cost))return'Нужно '+money(cost)+' на расширение добычи.';if(Math.random()<.7){income(base()*2);rep+=12;msg='Новая скважина принесла прибыль.';}else{p.health-=12;s.debt+=base()*.5;msg='Авария на скважине. Прибыль ушла в дым.';}danger+=6;break;
+ case'gather':p.mood-=8;p.satiety-=8;rep+=22;income(base()*.2);danger+=5;msg='Паства собралась. Кто-то уже продаёт мерч.';break;
+ case'decree':cost=base()*.25;if(!spend(cost))return'Не хватает бюджета на указ.';rep+=12;s.danger=cl(s.danger-10);p.mood+=5;msg='Указ подписан. Бумага потерпит.';break;
+ case'ai_project':cost=base()*2;if(!spend(cost))return'Нужно '+money(cost)+' на проект.';if(Math.random()<.7){income(base()*1.8);rep+=15;msg='Проект ИИ запущен. Он уже просит отпуск.';}else{s.debt+=base()*.4;msg='Проект не взлетел, но презентация была великолепна.';}danger+=5;break;
+ case'shadow':if(s.turnCount-(s.lastShadow||-100)<10)return'Это влияние можно использовать раз в 10 ходов.';s.lastShadow=s.turnCount;s.danger=cl(s.danger+8);s.player.mood+=5;msg='Вы незаметно поменяли расклад. Никто не понял, кто виноват.';break;
+ default:return'Неизвестное действие.';}
+ if(c.id==='cult'&&['ask_help','perform','gather','concert'].includes(id))rep+=4;if(c.id==='blogger'&&id==='viral_video')rep+=5;s.progress.reputation+=rep;s.danger=cl(s.danger+danger+(c.id==='boss'&&id==='settle'?5:0));return msg;
+}
+function triggerEvent(){if(s.pendingEvent||s.status!=='ACTIVE'||s.sandbox)return;const hazard=cl(.02+.002*s.danger,0,.22)*difficulty().hazard;if(Math.random()<hazard){const severity=s.danger>=75?'HIGH':s.danger>=45?'MEDIUM':'LOW';s.pendingEvent={type:'THREAT',severity,createdTurn:s.turnCount,warning:s.danger>=70};s.status='EVENT_PENDING';s.stats.events++;return;}if(Math.random()<.14){const events=generalEvents.filter(e=>!s.lastEvents?.includes(e.id));const e=pick(events.length?events:generalEvents);s.pendingEvent={type:'STORY',id:e.id};s.lastEvents=[...(s.lastEvents||[]),e.id].slice(-3);s.status='EVENT_PENDING';s.stats.events++;}}
+const generalEvents=[
+ {id:'wallet',title:'Вы нашли чужой кошелёк.',choices:[['Вернуть хозяину',()=>{s.player.mood=cl(s.player.mood+15);s.progress.reputation+=12;return'Вас назвали честнейшим человеком.';}],['Забрать себе',()=>{if(Math.random()<.6){income(base()*1.2);s.danger=cl(s.danger+6);return'Деньги ваши. Совесть пока на месте.';}s.player.health-=12;s.player.mood-=15;s.danger=cl(s.danger+10);return'Вас поймали. Штраф и синяки.';}]]},
+ {id:'deal',title:'Незнакомец предлагает «верное дело».',choices:[['Вложиться',()=>{if(Math.random()<.55){income(base()*2);s.progress.reputation+=5;return'Дело выгорело!';}s.debt+=base()*.5;s.player.mood-=15;s.danger=cl(s.danger+12);return'Незнакомец исчез с деньгами.';}],['Отказаться',()=>{s.danger=cl(s.danger-3);return'Осторожность тоже капитал.';}]]},
+ {id:'dog',title:'Бездомный пёс просит еды.',choices:[['Поделиться',()=>{s.player.satiety-=12;s.player.mood+=20;s.pet=s.pet||{care:55};return'Пёс пошёл за вами. Кажется, теперь вы не один.';}],['Пройти мимо',()=>{s.player.mood-=10;return'Взгляд пса не выходит из головы.';}]]},
+ {id:'journalist',title:'Журналист хочет снять о вас сюжет.',choices:[['Дать интервью',()=>{if(Math.random()<.65){s.progress.reputation+=18;income(base()*.8);return'Вы герой вечерних новостей.';}s.player.mood-=18;s.danger=cl(s.danger+8);return'Всё переврали. Позор.';}],['Прогнать',()=>{s.player.mood+=4;return'Тишина дороже.';}]]},
+ {id:'meal',title:'Вам предлагают сомнительный шашлык бесплатно.',choices:[['Съесть',()=>{if(Math.random()<.65){s.player.satiety+=35;s.player.mood+=5;return'Обошлось, и даже вкусно.';}s.player.health-=20;s.player.mood-=8;return'Отравление! Бесплатный сыр снова победил.';}],['Не рисковать',()=>{s.danger=cl(s.danger-2);return'Желудок благодарен.';}]]},
+ {id:'help',title:'Старушка просит помочь донести сумки.',choices:[['Помочь',()=>{s.player.mood+=12;s.progress.reputation+=8;income(base()*.3);return'Старушка угостила пирожками и благословила.';}],['Отказаться',()=>{s.player.mood-=4;return'Вы сохранили силы, но потеряли шанс на пирожки.';}]]}
+];
+function resolveStory(index){if(s.status!=='EVENT_PENDING'||s.pendingEvent?.type!=='STORY')return;const e=generalEvents.find(x=>x.id===s.pendingEvent.id);if(!e)return;const result=e.choices[index][1]();s.pendingEvent=null;s.status='ACTIVE';addLog(result);finishCheck();save();render();}
+function resolveThreat(choice){if(s.status!=='EVENT_PENDING'||s.pendingEvent?.type!=='THREAT')return;const p=s.player,sev=s.pendingEvent.severity;let msg='';if(choice==='lawyer'){const cost=base()*.8;if(!spend(cost))return; s.danger=cl(s.danger-30);msg='Юрист нашёл лазейку. Угроза снята.';}else if(choice==='guard'){const cost=base()*.5;if(!spend(cost))return;s.danger=cl(s.danger-18);msg='Охрана проводила вас домой. Дорого, но спокойно.';}else if(choice==='contacts'&&has('contacts')){s.danger=cl(s.danger-25);msg='Связи наверху помогли закрыть вопрос.';}else{let damage=sev==='HIGH'?22:sev==='MEDIUM'?14:7;if(s.pet&&s.pet.care>=40)damage*=.7;if(prof().id==='president')damage*=.75;p.health-=damage;p.mood-=sev==='HIGH'?16:8;p.money=Math.max(0,p.money-base()*(sev==='HIGH'?.5:.15));s.danger=cl(s.danger-12);msg=sev==='HIGH'?'Кризис обошёлся дорого: деньги, здоровье и нервы.':'Неприятности закончились потерей денег и настроения.';if(sev==='HIGH'&&level()>0&&Math.random()<.2){s.progress.level--;s.progress.professionId=CAREERS[1+s.progress.level*3].id;s.progress.reputation=0;s.progress.milestoneIndex=0;msg+=' Вы потеряли одну карьерную ступень, но сохранили активы.';}}
+s.pendingEvent=null;s.status='ACTIVE';addLog(msg);finishCheck();save();render();}
+function finishCheck(){const p=s.player;p.health=cl(p.health);p.mood=cl(p.mood);p.satiety=cl(p.satiety);setStatus();}
+function takeTurn(id){if(!['ACTIVE','SANDBOX'].includes(s.status)||s.pendingEvent)return;const msg=actionEffects(id);if(msg.startsWith('Недостаточно')||msg.startsWith('Не хватает')||msg.startsWith('Нужно ')||msg.startsWith('Это влияние')||msg.startsWith('У вас')){toast(msg);return;}s.turnCount++;s.gameDay=1+Math.floor(s.turnCount/3);s.stats.actions++;passiveTurn();if(dueMaintenance()===0){let cost=maintenanceCost();if(spend(cost)){s.lastMaintenance=s.turnCount;msg+=' Содержание оплачено: '+money(cost)+'.';}else{s.debt+=cost;s.lastMaintenance=s.turnCount;msg+=' Не хватило на содержание: долг +'+money(cost)+'.';}}
+if(s.debt>base()&&s.progress.milestoneIndex<2){}if(s.debt>base())s.danger=cl(s.danger+2);applyThresholds();addLog(msg);if(s.status==='ACTIVE')triggerEvent();if(s.status==='ACTIVE'&&level()===6){s.status='VICTORY';s.victoryShown=true;}save();render();}
+function buyMilestone(){if(s.status!=='ACTIVE'||s.pendingEvent||s.progress.milestoneIndex>=2||s.progress.reputation<40)return;const cost=1.5*base();if(!spend(cost))return;const item=MILESTONES[level()][s.progress.milestoneIndex];if(has(item.id))return;s.inventory.push(item.id);if(item.id==='passport')s.danger=cl(s.danger-5);if(item.id==='case')s.danger=cl(s.danger-10);s.progress.milestoneIndex++;s.progress.reputation=0;addLog('Получен актив: '+item.name+'. '+item.effect);save();render();}
+function promote(index){if(s.status!=='ACTIVE'||s.pendingEvent||s.progress.milestoneIndex!==2||s.progress.reputation<60||level()>=6||s.debt>base())return;const cost=3*base();if(!spend(cost))return;const nextLevel=level()+1,career=CAREERS[1+(nextLevel-1)*3+index];s.careerHistory.push({level:nextLevel,professionId:career.id});s.progress={level:nextLevel,professionId:career.id,reputation:0,milestoneIndex:0};s.player.mood=cl(s.player.mood+12);s.danger=cl(s.danger-5);addLog('Новая ступень: '+career.name+'. '+career.line);if(nextLevel===6){s.status='VICTORY';s.victoryShown=true;}save();render();}
+function getPet(){if(s.status!=='ACTIVE'||s.pendingEvent||s.pet)return;const cost=base();if(!spend(cost))return;s.pet={care:60};addLog('Вы приютили Шарика. Теперь вы отвечаете не только за себя.');save();render();}
+function applyOffline(){const now=Date.now(),hours=Math.max(0,(now-(s.lastSeenAt||now))/3600000),effective=Math.min(hours,8);if(effective<=.05)return null;const satietyLoss=2*effective*(has('room')?.75:1),moodLoss=1.5*effective*(has('bed')?.75:1);s.player.satiety=cl(s.player.satiety-satietyLoss);s.player.mood=cl(s.player.mood-moodLoss);s.lastSeenAt=now;const summary={hours:Math.round(hours*10)/10,effective:Math.round(effective*10)/10,satiety:Math.round(satietyLoss),mood:Math.round(moodLoss)};return summary;}
+returnSummary=applyOffline();
+function newGame(){s=fresh(s.difficulty);tab='game';confirmReset=false;returnSummary=null;save();render();}
+function reset(){if(!confirmReset){confirmReset=true;render();return;}newGame();}
+function setDifficulty(d){if(s.turnCount!==0||s.status!=='ACTIVE'){toast('Сложность можно менять только до первого хода или в новой игре.');return;}s.difficulty=d;save();render();}
+function sandbox(){s.status='SANDBOX';s.sandbox=true;s.pendingEvent=null;addLog('Вы завершили путь и продолжили игру в песочнице.');save();render();}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),2600);}
+const fmtStat=(name,val,color)=>`<div><div class="statline"><span>${name}</span><span>${Math.round(val)}/100</span></div><div class="bar"><i style="width:${cl(val)}%;background:var(--${color})"></i></div></div>`;
+function statusCard(){const p=s.player,c=prof(),a=18+Math.floor(s.turnCount/30),dog=s.pet?`<span class="pill">🐕 Шарик: ${s.pet.care>=40?'ухожен':'голоден'}</span>`:'';return `<section class="card"><div class="hero"><div class="avatar"><span>${c.icon}</span></div><div class="hero-info"><h2>${c.name}</h2><div class="muted">${c.job}</div><div class="pill">Возраст: ${a}</div>${dog}<div class="money">${money(p.money)}</div><small>Базовый доход: ${money(base())}</small></div></div><div class="stats">${fmtStat('❤️ Здоровье',p.health,'red')}${fmtStat('🙂 Настроение',p.mood,'blue')}${fmtStat('🍞 Сытость',p.satiety,'green')}</div><div class="grid2" style="margin-top:8px"><div><small>Репутация</small><b>${s.progress.reputation}</b></div><div><small>День / ход</small><b>${s.gameDay} / ${s.turnCount}</b></div><div><small>Опасность</small><b>${Math.round(s.danger)}/100</b><div class="dangerbar"><i style="width:${s.danger}%"></i></div></div><div><small>Долг</small><b>${money(s.debt)}</b></div></div><small>Пассив: ${c.passive}</small></section>`;}
+function progressCard(){if(level()===6)return `<section class="card"><h2>Вершина мира</h2><p>Ваш путь завершён. Теперь можно посмотреть итог или продолжить без обязательных повышений.</p></section>`;const q=s.progress.milestoneIndex,need=q<2?40:60,cost=q<2?1.5*base():3*base(),title=q<2?MILESTONES[level()][q].name:'Следующая карьерная ступень';return `<section class="card"><h2>Следующая цель</h2><b>${title}</b><p>Репутация: ${s.progress.reputation}/${need}</p><div class="progress"><i style="width:${cl(s.progress.reputation/need*100)}%"></i></div><p>Стоимость: <b>${money(cost)}</b>${s.debt>base()?'<br><small>Повышение временно заблокировано: долг выше одного базового дохода.</small>':''}</p><small>Следующее содержание через ${dueMaintenance()} ход(а): ${money(maintenanceCost())}.</small></section>`;}
+function actionButton(id,title,desc,disabled=false){return `<button ${disabled?'disabled':''} onclick="takeTurn('${id}')"><b>${title}</b><small>${desc}</small></button>`;}
+function uniqueButton(){const id=prof().unique;const data={scavenge:['Порыться в контейнерах','Поиск ресурсов с меньшим риском'],ask_help:['Попросить помощи','Шанс получить пожертвование'],extra_shift:['Взять дополнительный участок','Доход ×1,5, сильнее износ'],perform:['Выступить','Доход и настроение зависят от публики'],rush_order:['Взять срочный заказ','Высокая выплата и риск штрафа'],open_stall:['Открыть новую точку','Вложить 2B, получить доход'],viral_video:['Запустить ролик','Шанс на вирусный рост'],branch:['Открыть филиал','Вложить 2,5B в бизнес'],settle:['Решить вопрос','Деньги, влияние и риск'],concert:['Большой концерт','Доход и репутация'],public_decision:['Принять решение','Потратить деньги, снизить опасность'],drill:['Расширить добычу','Инвестиция с шансом аварии'],gather:['Собрать паству','Репутация и внимание'],decree:['Подписать указ','Укрепить влияние и безопасность'],ai_project:['Запустить проект ИИ','Дорогая инвестиция'],shadow:['Влиять из тени','Снизить последствия, раз в 10 ходов']}[id];return data?actionButton(id,data[0],data[1]):'';}
+function actions(){const p=s.player;return `<section class="card"><h2>Основные действия</h2><div class="grid2">${actionButton('work','💼 Работать','+1B, −8 здоровья, −8 настроения, −16 сытости, +10 репутации')}${actionButton('food','🍲 Поесть','Цена 0,5B, +35 сытости, +5 настроения',p.money<.5*base()*(prof().food||1))}${actionButton('sleep','😴 Поспать','+8 здоровья, +5 настроения, −20 сытости')}${actionButton('rest','🎲 Отдохнуть','Цена 0,25B, +25 настроения, опасность −3',p.money<.25*base())}${actionButton('scavenge','🗑️ Поиск еды','+22 сытости, но −16 здоровья и −14 настроения')}${actionButton('heal','🩹 Лечиться','Цена 0,6B, +35 здоровья',p.money<.6*base())}${actionButton('study','📚 Саморазвитие','Цена 0,5B, +18 репутации',p.money<.5*base())}</div><h3>Профессия</h3>${uniqueButton()}</section>`;}
+function progression(){if(level()===6)return'';const q=s.progress.milestoneIndex;if(q<2){const item=MILESTONES[level()][q],cost=1.5*base(),ok=s.progress.reputation>=40&&s.player.money>=cost&&s.status==='ACTIVE'&&!s.pendingEvent;return `<section class="card"><h2>Достижение ${q+1} из 2</h2><p><b>${item.icon} ${item.name}</b></p><small>${item.effect}</small><button class="primary" ${ok?'':'disabled'} onclick="buyMilestone()"><b>Получить достижение · ${money(cost)}</b><small>Нужно 40 репутации и отсутствие ожидающего события</small></button></section>`;}const cost=3*base(),ok=s.progress.reputation>=60&&s.player.money>=cost&&s.debt<=base()&&s.status==='ACTIVE'&&!s.pendingEvent;return `<section class="card"><h2>Выберите следующую карьеру</h2><p>Нужно 60 репутации и ${money(cost)}.</p>${STAGES[level()+1].map((name,i)=>{const c=CAREERS.find(x=>x.name===name);return `<button ${ok?'':'disabled'} onclick="promote(${i})"><b>${c.icon} ${c.name}</b><small>${c.passive}</small></button>`}).join('')}</section>`;}
+function petCard(){if(s.pet)return `<section class="card"><h2>🐕 Шарик</h2><p>Состояние: <b>${s.pet.care>=40?'ухожен':'голоден'}</b> · забота ${s.pet.care}/100</p><small>Ухоженный Шарик каждые 5 ходов поднимает настроение и снижает урон от нападения на 30%.</small>${actionButton('feedpet','Покормить Шарика','Цена 0,1B, +60 заботы',s.player.money<.1*base())}</section>`;return `<section class="card"><h2>🐕 Приютить Шарика</h2><p>Пёс станет спутником, если вы готовы заботиться о нём.</p><button onclick="getPet()" ${s.player.money<base()||s.pendingEvent?'disabled':''}><b>Приютить · ${money(base())}</b></button></section>`;}
+function eventCard(){const e=s.pendingEvent;if(!e)return'';if(e.type==='STORY'){const item=generalEvents.find(x=>x.id===e.id);return `<section class="card event"><h2>Событие</h2><p><b>${item.title}</b></p>${item.choices.map((c,i)=>`<button onclick="resolveStory(${i})"><b>${c[0]}</b></button>`).join('')}</section>`;}const threat=e.severity;return `<section class="card event"><h2>⚠️ За вами наблюдают</h2><p>${threat==='HIGH'?'Опасность критическая. Последствия могут быть серьёзными.':threat==='MEDIUM'?'Риск вырос. Есть шанс отделаться потерей денег.':'Похоже, кто-то готовит неприятности.'}</p><p>Опасность: ${Math.round(s.danger)}/100</p><button onclick="resolveThreat('lawyer')" ${s.player.money<.8*base()?'disabled':''}><b>Нанять юриста · ${money(.8*base())}</b><small>Сильно снизить опасность</small></button><button onclick="resolveThreat('guard')" ${s.player.money<.5*base()?'disabled':''}><b>Нанять охрану · ${money(.5*base())}</b><small>Снизить опасность</small></button>${has('contacts')?'<button onclick="resolveThreat(\'contacts\')"><b>Использовать связи</b></button>':''}<button onclick="resolveThreat('accept')"><b>Принять последствия</b><small>Потеря денег, здоровья и настроения</small></button></section>`;}
+function diary(){return `<section class="card list"><h2>Дневник героя</h2>${s.log.length?s.log.map(x=>`<p><b>День ${x.day} · ход ${x.turn}.</b> ${escapeHTML(x.text)}</p>`).join(''):'<p>Пока здесь пусто. История начинается с первого решения.</p>'}</section><section class="card"><h2>Карьерная история</h2>${s.careerHistory.length?s.careerHistory.map(x=>`<p>Ступень ${x.level}: ${CAREERS.find(c=>c.id===x.professionId)?.name||x.professionId}</p>`).join(''):'<p>Вы пока только начинаете путь.</p>'}</section>`;}
+function escapeHTML(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rules(){return `<section class="card"><h2>Как играть</h2><p><b>Цель:</b> пройти путь от бомжа до одной из трёх вершин мира.</p><p><b>Шкалы:</b> здоровье, настроение и сытость. Нулевые сытость и настроение постепенно отнимают здоровье.</p><p><b>Прогресс:</b> работа и особые действия дают репутацию. На каждой ступени нужны два достижения, затем повышение.</p><p><b>Опасность:</b> рискованные решения повышают внимание к герою. Отдых, некоторые активы и специальные действия снижают его.</p><p><b>Содержание:</b> каждые 7 ходов списывается 0,1B. Если денег не хватает, появляется долг. 25% будущего дохода идёт на его погашение.</p><p><b>Офлайн:</b> за время отсутствия снижаются сытость и настроение, но здоровье, карьера и активы защищены.</p></section>`;}
+function settings(){return `<section class="card"><h2>Сложность</h2><p>Можно выбрать только до первого игрового хода.</p>${Object.entries(DIFF).map(([id,d])=>`<button ${s.difficulty===id?'aria-current="page"':''} onclick="setDifficulty('${id}')" ${s.turnCount?'disabled':''}><b>${d.name}</b><small>Опасность ×${d.hazard}, износ ×${d.wear}</small></button>`).join('')}</section><section class="card"><h2>Сохранение</h2><p>Прогресс автоматически сохраняется на этом устройстве.</p><button onclick="reset()"><b>${confirmReset?'Точно начать заново? Нажмите ещё раз':'Начать новую игру'}</b><small>Текущий забег будет заменён</small></button></section>`;}
+function victory(){const c=prof();return `<div class="overlay"><div class="panel"><div style="font-size:64px">${c.icon}</div><h2>Вы достигли вершины!</h2><p><b>${c.name}</b></p><p>${c.passive}</p><p>Пройдено ходов: ${s.turnCount}. Событий: ${s.stats.events}. Активов: ${s.inventory.length}.</p><p>Ваш путь: ${s.careerHistory.map(x=>CAREERS.find(c=>c.id===x.professionId)?.name).join(' → ')||'Начало'} → ${c.name}</p><button onclick="sandbox()"><b>Продолжить в песочнице</b></button><button onclick="newGame()"><b>Начать новое прохождение</b></button></div></div>`;}
+function gameOver(){return `<div class="overlay"><div class="panel"><div style="font-size:60px">🪦</div><h2>История закончилась</h2><p>Вы продержались ${s.turnCount} ходов и дошли до ступени «${prof().name}».</p><p>Причина поражения: здоровье опустилось до нуля.</p><button onclick="newGame()"><b>Начать новую жизнь</b></button></div></div>`;}
+function offlineModal(){if(!returnSummary)return'';const x=returnSummary;return `<div class="overlay" id="offline"><div class="panel"><h2>С возвращением!</h2><p>Вас не было ${x.hours} ч. Для расчёта учтено не более ${x.effective} ч.</p><p>Сытость: −${x.satiety}. Настроение: −${x.mood}.</p><p>Здоровье, карьера и активы сохранены.</p><button onclick="returnSummary=null;save();render()"><b>Продолжить</b></button></div></div>`;}
+function render(){const app=document.getElementById('app');const nav=`<nav>${[['game','🎮 Игра'],['diary','📖 Дневник'],['rules','❓ Правила'],['settings','⚙️ Настройки']].map(([id,n])=>`<button ${tab===id?'aria-current="page"':''} onclick="tab='${id}';render()">${n}</button>`).join('')}</nav>`;let body=tab==='diary'?diary():tab==='rules'?rules():tab==='settings'?settings():`${statusCard()}${s.status==='ACTIVE'||s.status==='SANDBOX'?progressCard():''}${s.pendingEvent?eventCard():''}${(s.status==='ACTIVE'||s.status==='SANDBOX')&&!s.pendingEvent?actions()+progression()+petCard():''}`;if(s.status==='GAME_OVER')body+=gameOver();if(s.status==='VICTORY')body+=victory();app.innerHTML=nav+body+(returnSummary?offlineModal():'');}
+window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(!document.hidden){const x=applyOffline();if(x)returnSummary=x;save();render();}});window.addEventListener('storage',e=>{if(e.key===SAVE_KEY)toast('Сохранение изменено в другой вкладке. Перезагрузите игру, чтобы синхронизировать.');});
+render();save();
+</script></body></html>
