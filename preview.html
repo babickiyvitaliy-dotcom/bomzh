@@ -21,7 +21,7 @@ body{margin:0;min-height:100dvh;padding:12px;background:#172630;color:#3b291a;fo
 .stage[data-action="sleep"] .hero{background-position-y:40%;animation:frames-once 1.2s linear 1 forwards}
 .stage[data-action="scavenge"] .hero{background-position-y:60%;animation:frames .48s linear infinite}
 .stage[data-action="rest"] .hero{background-position-y:80%;animation:frames .72s linear infinite}
-.stage[data-action="heal"] .hero{background-position-y:100%;animation:frames .48s linear infinite}
+.stage[data-action="heal"] .hero{background-position-y:100%;animation:frames-once .9s linear 1 forwards}
 .stage[data-action="idle"] .hero{background-position:0 0;animation:none}
 .activity{position:absolute;z-index:4;left:10px;right:10px;top:10px;background:#fff4dfed;border:3px solid #3a281a;border-radius:15px;padding:10px 12px;box-shadow:0 4px 0 #0004}
 .activity b{display:block;font-size:16px}.activity span{font-size:13px;color:#765638}
@@ -63,7 +63,7 @@ food:["Перекус","Герой достаёт еду и ест. Четыре
 sleep:["Сон","Герой ложится и засыпает. Сюжетная последовательность, 1,2 с."],
 scavenge:["Поиск еды","Герой ищет еду в контейнере. Четыре кадра, цикл 0,48 с."],
 rest:["Отдых","Герой отдыхает с радио. Четыре кадра, цикл 0,72 с."],
-heal:["Лечение","Герой восстанавливается. Четыре кадра, цикл 0,76 с."]
+heal:["Лечение","Герой восстанавливается. Переход за 0,9 с."]
 };
 function setGender(g){
  document.getElementById("hero").className="hero "+g;
