@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b98d5c">
-<title>Дневники бомжа · V2.0</title>
+<title>Дневники бомжа · V3.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#2e1c10;--paper:#fff1d9;--gold:#ffc84e;--red:#e65a48;--blue:#5e9fd7;--green:#76ad55;--muted:#6e5035}
@@ -32,26 +32,13 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 .scene{position:relative;min-height:0;border:4px solid #382416;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#91c9e8 0%,#b9d9df 55%,#d9bb91 56%,#947052 100%);box-shadow:0 5px 0 #24170e7a,inset 0 0 0 4px #f6d7a4;isolation:isolate}
 .scene:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(43,72,92,.12),transparent 18%,transparent 82%,rgba(43,72,92,.12)),radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.22),transparent 65%)}
 .scene:after{content:"";position:absolute;z-index:1;left:12%;right:12%;bottom:5%;height:18px;border-radius:50%;background:rgba(46,34,24,.22);filter:blur(8px);pointer-events:none}
-.scene-backdrop,.scene-shade{display:none!important}
-.scene-character{z-index:2;left:50%;bottom:5%;width:min(68%,290px);height:74%;filter:drop-shadow(0 9px 6px #2b1a0e66)}
 .scene[data-sick="true"]{background:linear-gradient(180deg,#8eb8ae 0%,#b8c9b7 55%,#c7a986 56%,#80634b 100%)}
-.scene[data-sick="true"] .scene-backdrop{filter:none}
 .activity{position:absolute;z-index:3;left:9px;right:9px;top:9px;display:flex;align-items:flex-start;gap:7px;background:rgba(255,244,223,.94);border:2px solid #382417;border-radius:13px;padding:7px 9px;box-shadow:0 3px 0 #27180d88}
 .activity-icon{font-size:20px;line-height:1.05;flex:0 0 auto}
 .activity-copy{min-width:0}
 .activity-copy b{display:block;font-size:12px;margin-bottom:2px}
 .activity-copy span{display:block;font-size:10px;line-height:1.25;color:#62472d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .scene-status{position:absolute;z-index:3;left:9px;bottom:9px;border-radius:99px;padding:5px 8px;background:#fff0d7e8;border:1.5px solid #392416;font-size:10px;font-weight:900}
-.fx{position:absolute;z-index:4;left:50%;top:49%;font-size:36px;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 2px #24180d88)}
-.fx-secondary{position:absolute;z-index:4;left:50%;top:47%;font-size:23px;opacity:0;pointer-events:none}
-.scene[data-action="food"] .fx{animation:food-flight 1.45s ease-out}
-.scene[data-action="work"] .fx{animation:work-swing 1.35s ease-out}
-.scene[data-action="sleep"] .fx{animation:zzz-float 1.65s ease-out}
-.scene[data-action="scavenge"] .fx{animation:search-pop 1.2s ease-out}
-.scene[data-action="heal"] .fx{animation:heal-pop 1.3s ease-out}
-.scene[data-action="rest"] .fx{animation:rest-spin 1.25s ease-out}
-.scene[data-action="food"] .fx-secondary,.scene[data-action="work"] .fx-secondary{animation:coin-pop 1.2s ease-out}
-.scene[data-sick="true"] .scene-backdrop{filter:saturate(.62) hue-rotate(27deg) brightness(.82)}
 .scene[data-sick="true"] .sick-glow{opacity:1}
 .sick-glow{position:absolute;z-index:2;inset:16% 24% 16%;opacity:0;background:radial-gradient(ellipse at 50% 45%,rgba(91,189,75,.39),transparent 69%);pointer-events:none;transition:opacity .3s}
 .sick-face{position:absolute;z-index:3;right:12%;top:42%;font-size:26px;opacity:0}
@@ -107,7 +94,6 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 .warning{border-color:#9a3025;background:#f2c1a3}
 .good{border-color:#426c32;background:#d4e2ae}
 .pill{display:inline-block}
-@keyframes food-flight{0%{opacity:0;transform:translate(-140px,115px) scale(.55) rotate(-25deg)}18%{opacity:1}82%{opacity:1;transform:translate(-4px,-10px) scale(.75) rotate(8deg)}100%{opacity:0;transform:translate(0,-2px) scale(.2)}}
 @keyframes work-swing{0%{opacity:0;transform:translate(-105px,35px) rotate(-60deg)}20%{opacity:1}50%{transform:translate(20px,-20px) rotate(24deg)}80%{opacity:1;transform:translate(80px,18px) rotate(-22deg)}100%{opacity:0;transform:translate(125px,0) rotate(45deg)}}
 @keyframes zzz-float{0%{opacity:0;transform:translate(0,32px) scale(.55)}20%{opacity:1}100%{opacity:0;transform:translate(60px,-100px) scale(1.45)}}
 @keyframes search-pop{0%{opacity:0;transform:translate(-35px,30px) scale(.4)}25%{opacity:1}70%{opacity:1;transform:translate(20px,-15px) scale(1.15)}100%{opacity:0;transform:translate(30px,-25px) scale(.8)}}
@@ -120,40 +106,26 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 @media(max-width:350px){.game-shell{padding-left:7px;padding-right:7px}.act-btn{font-size:10px}.act-btn small{font-size:8px}.cash{font-size:16px}.name-input{min-width:95px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-.scene-character{position:absolute;z-index:2;left:50%;bottom:5%;width:min(62%,265px);height:76%;transform:translateX(-50%);transform-origin:50% 90%;filter:drop-shadow(0 7px 5px #21170c66);pointer-events:none}
-.scene-character svg{width:100%;height:100%;overflow:visible}.hero-body{transform-box:fill-box;transform-origin:50% 90%}
-.scene-character[data-gender="female"] .hero-beard{display:none}.scene-character[data-gender="female"] .hero-hair{fill:#a65b2c}.scene-character[data-gender="female"] .hero-hair-back{fill:#8c4524}
-.scene[data-action="work"] .hero-body{animation:hero-work .75s ease-in-out infinite}.scene[data-action="food"] .hero-body{animation:hero-eat 1.05s ease-in-out infinite}.scene[data-action="sleep"] .hero-body{animation:hero-sleep 2.2s ease-in-out infinite}.scene[data-action="scavenge"] .hero-body{animation:hero-search .85s ease-in-out infinite}.scene[data-action="rest"] .hero-body{animation:hero-rest 2s ease-in-out infinite}.scene[data-action="heal"] .hero-body{animation:hero-heal 1.1s ease-in-out infinite}.scene[data-action="study"] .hero-body{animation:hero-study 1.4s ease-in-out infinite}.scene[data-action="feedpet"] .hero-body{animation:hero-feed 1s ease-in-out infinite}.scene[data-action="extra_shift"] .hero-body,.scene[data-action="perform"] .hero-body,.scene[data-action="rush_order"] .hero-body,.scene[data-action="open_stall"] .hero-body,.scene[data-action="branch"] .hero-body,.scene[data-action="drill"] .hero-body,.scene[data-action="concert"] .hero-body{animation:hero-work .75s ease-in-out infinite}.scene[data-action="ask_help"] .hero-body,.scene[data-action="gather"] .hero-body,.scene[data-action="public_decision"] .hero-body,.scene[data-action="decree"] .hero-body{animation:hero-rest 2s ease-in-out infinite}.scene[data-action="viral_video"] .hero-body,.scene[data-action="ai_project"] .hero-body{animation:hero-study 1.4s ease-in-out infinite}.scene[data-action="settle"] .hero-body,.scene[data-action="shadow"] .hero-body{animation:hero-work .75s ease-in-out infinite}.scene[data-sick="true"] .hero-body{filter:hue-rotate(65deg) saturate(.55);animation:hero-sick .6s ease-in-out infinite}
-.hero-action-prop{position:absolute;z-index:3;left:50%;top:30%;font-size:clamp(25px,7vw,42px);opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px #24180d88)}
-.scene[data-action="food"] .hero-action-prop{animation:hero-food-prop 1.05s ease-in-out infinite}.scene[data-action="work"] .hero-action-prop{animation:hero-work-prop .85s ease-in-out infinite}.scene[data-action="sleep"] .hero-action-prop{animation:hero-zzz 1.8s ease-in-out infinite}.scene[data-action="scavenge"] .hero-action-prop{animation:hero-search-prop .9s ease-in-out infinite}.scene[data-action="heal"] .hero-action-prop{animation:hero-heal-prop 1.2s ease-in-out infinite}.scene[data-action="rest"] .hero-action-prop{animation:hero-rest-prop 1.5s ease-in-out infinite}
-@keyframes hero-work{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(3px)}}@keyframes hero-eat{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px) rotate(-4deg)}70%{transform:translateY(1px) rotate(3deg)}}@keyframes hero-sleep{0%,100%{transform:rotate(12deg) translateY(13px)}50%{transform:rotate(15deg) translateY(17px)}}@keyframes hero-search{0%,100%{transform:rotate(-8deg) translateY(3px)}50%{transform:rotate(7deg) translateY(9px)}}@keyframes hero-rest{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-3px)}}@keyframes hero-heal{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) scale(1.02)}}@keyframes hero-study{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-4px)}}@keyframes hero-feed{0%,100%{transform:translateY(0)}50%{transform:translateY(5px) rotate(-6deg)}}@keyframes hero-sick{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(3px)}}
-@keyframes hero-food-prop{0%{opacity:0;transform:translate(-55px,35px) scale(.45)}35%,70%{opacity:1;transform:translate(0,-4px) scale(1)}100%{opacity:0;transform:translate(5px,-20px) scale(.5)}}@keyframes hero-work-prop{0%,100%{opacity:.3;transform:translate(-35px,30px) rotate(-30deg)}50%{opacity:1;transform:translate(35px,-5px) rotate(25deg)}}@keyframes hero-zzz{0%{opacity:0;transform:translate(10px,20px) scale(.5)}30%,75%{opacity:1}100%{opacity:0;transform:translate(65px,-65px) scale(1.3)}}@keyframes hero-search-prop{0%,100%{opacity:.2;transform:translate(-25px,25px)}50%{opacity:1;transform:translate(28px,-5px)}}@keyframes hero-heal-prop{0%{opacity:0;transform:translateY(25px) scale(.5)}35%,75%{opacity:1}100%{opacity:0;transform:translateY(-45px) scale(1.2)}}@keyframes hero-rest-prop{0%{opacity:0;transform:translate(-30px,20px)}40%,70%{opacity:1}100%{opacity:0;transform:translate(35px,-35px)}}
 .hero-create{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:linear-gradient(180deg,#182c3bef,#392313f2)}.hero-create-card{width:min(100%,420px);padding:18px;border:3px solid #2e1c10;border-radius:22px;background:linear-gradient(160deg,#ffe7bc,#bd8956);box-shadow:0 12px 35px #0008;text-align:center;color:#2e1c10}.hero-create-card h1{font:900 29px/1.05 system-ui;margin:0 0 6px}.hero-create-card p{margin:0 0 14px;font-weight:700}.gender-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gender-choice button{border:3px solid #624329;border-radius:15px;background:#f8e4c2;color:#352214;padding:9px 4px;font-weight:900}.gender-choice button.selected{border-color:#2485ce;box-shadow:0 0 0 3px #5db9ed66;background:#fff2d5}.gender-choice .gender-avatar{display:block;font-size:62px;line-height:1.25}.hero-create-card input{width:100%;border:2px solid #6e4b2d;border-radius:12px;padding:12px;font-size:16px;font-weight:700;background:#fff9ed;color:#352214}.hero-create-card .start-hero{width:100%;margin-top:12px;border:2px solid #245018;border-radius:13px;padding:13px;background:linear-gradient(#9de34f,#4eaa24);color:#16330e;font-weight:950;font-size:17px}
 
-/* True frame-by-frame character artwork. */
-.scene{background:linear-gradient(180deg,#9bcde5 0%,#d5dfd3 54%,#c9aa84 55%,#88694e 100%)}
-.scene-art{position:absolute;z-index:0;inset:0;background-image:var(--street-scene-image,none);background-size:cover;background-position:center center;transform:scale(1.005)}
-.scene-shade{z-index:1;background:linear-gradient(180deg,rgba(20,35,45,.06),transparent 28%,transparent 78%,rgba(31,20,11,.16))}
-.hero-loading{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:10px 14px;border:2px solid #5d4029;border-radius:12px;background:#fff0d5;color:#563b27;font-size:14px;font-weight:800;text-align:center;box-shadow:0 3px 0 #3c2718}.hero-sprite{position:absolute;z-index:2;left:50%;bottom:3.5%;width:min(58%,300px);max-height:82%;aspect-ratio:4/5;transform:translateX(-50%) translateZ(0);background-repeat:no-repeat;background-size:400% 600%;background-position:0% 0%;background-color:transparent;image-rendering:auto;filter:drop-shadow(0 8px 5px #20140c58);pointer-events:none;backface-visibility:hidden;will-change:background-position}
-.hero-sprite.female{background-image:var(--hero-female-image,none)}
-.hero-sprite.male{background-image:var(--hero-male-image,none)}
-@keyframes sprite-frames{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:0%}}
-@keyframes sprite-frames-once{0%{background-position-x:0%;animation-timing-function:steps(1,end)}25%{background-position-x:33.333333%;animation-timing-function:steps(1,end)}50%{background-position-x:66.666667%;animation-timing-function:steps(1,end)}75%{background-position-x:100%;animation-timing-function:steps(1,end)}100%{background-position-x:100%}}
-.scene[data-action="work"] .hero-sprite,.scene[data-action="extra_shift"] .hero-sprite,.scene[data-action="perform"] .hero-sprite,.scene[data-action="rush_order"] .hero-sprite,.scene[data-action="open_stall"] .hero-sprite,.scene[data-action="branch"] .hero-sprite,.scene[data-action="drill"] .hero-sprite,.scene[data-action="concert"] .hero-sprite,.scene[data-action="settle"] .hero-sprite,.scene[data-action="shadow"] .hero-sprite{background-position-y:0%;animation:sprite-frames .4s linear infinite}
-.scene[data-action="food"] .hero-sprite,.scene[data-action="feedpet"] .hero-sprite{background-position-y:20%;animation:sprite-frames .48s linear infinite}
-.scene[data-action="sleep"] .hero-sprite{background-position-y:40%;animation:sprite-frames-once 1.2s linear 1 forwards}
-.scene[data-action="scavenge"] .hero-sprite{background-position-y:60%;animation:sprite-frames .4s linear infinite}
-.scene[data-action="rest"] .hero-sprite,.scene[data-action="ask_help"] .hero-sprite,.scene[data-action="study"] .hero-sprite,.scene[data-action="viral_video"] .hero-sprite,.scene[data-action="public_decision"] .hero-sprite,.scene[data-action="gather"] .hero-sprite,.scene[data-action="decree"] .hero-sprite,.scene[data-action="ai_project"] .hero-sprite{background-position-y:80%;animation:sprite-frames .72s linear infinite}
-.scene[data-action="heal"] .hero-sprite{background-position-y:100%;animation:sprite-frames-once .9s linear 1 forwards}
-.scene[data-action="idle"] .hero-sprite{background-position:0% 0%;animation:none}
-.scene[data-sick="true"] .hero-sprite{filter:hue-rotate(65deg) saturate(.62) drop-shadow(0 8px 5px #20140c58)}
-@media(max-height:700px){.hero-sprite{width:min(54%,260px);bottom:3%}}
-@media(prefers-reduced-motion:reduce){.hero-sprite{animation:none!important}}
+/* Visual V3: independent high-resolution street and a DPR-aware canvas renderer. */
+.scene{background:#a9d2db}
+.scene:after{display:none}
+.scene-art{position:absolute;inset:0;z-index:0;background:#a9d2db url('assets/visual/street.webp?v=3') center 62% / cover no-repeat}
+.scene-shade{display:block!important;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#172c3716,transparent 28%,transparent 80%,#24160b13)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.scene[data-sick="true"] .hero-canvas{filter:saturate(.64) hue-rotate(12deg)}
+.scene[data-sick="true"] .scene-art{filter:saturate(.80)}
+.hero-loading{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;padding:10px 14px;border:2px solid #5d4029;border-radius:12px;background:#fff0d5;color:#563b27;font-size:13px;font-weight:800;text-align:center}
+.gender-choice .gender-avatar{width:100%;height:126px;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 3px 2px #56402d44)}
+@media(max-height:700px){.gender-choice .gender-avatar{height:92px}}
 </style>
 </head>
-<body><main id="screen"><div id="app"></div></main><script>
+<body><main id="screen"><div id="app"></div></main><script src="assets/visual-engine.js?v=3"></script><script>
 'use strict';
-let visualAction='idle';
+let visualAction='idle',visualActionAt=0,visualToken=0,visualTimer=null;
+function beginVisualAction(id){clearTimeout(visualTimer);visualAction=id;visualActionAt=performance.now();const token=++visualToken;visualTimer=setTimeout(()=>{if(token!==visualToken)return;visualAction='idle';const sc=document.getElementById('scene');if(sc)sc.dataset.action='idle';},BomzhArt.duration(id)||2300);}
+function resetVisualAction(){clearTimeout(visualTimer);visualAction='idle';visualActionAt=0;visualToken++;}
 const SAVE_KEY='bomzh',BACKUP_KEY='bomzh_backup',VERSION=2,MAX_LEVEL=6;
 const CAREERS=[
  {id:'hobo',name:'Бомж',job:'Собирать бутылки',line:'Звон стекла — звон монет.',icon:'🧥',passive:'Поиск еды наносит на 10% меньше урона.',work:1,food:1,rest:1,unique:'scavenge'},
@@ -245,20 +217,17 @@ function resolveStory(index){if(s.status!=='EVENT_PENDING'||s.pendingEvent?.type
 function resolveThreat(choice){if(s.status!=='EVENT_PENDING'||s.pendingEvent?.type!=='THREAT')return;const p=s.player,sev=s.pendingEvent.severity;let msg='';if(choice==='lawyer'){const cost=base()*.8;if(!spend(cost))return; s.danger=cl(s.danger-30);msg='Юрист нашёл лазейку. Угроза снята.';}else if(choice==='guard'){const cost=base()*.5;if(!spend(cost))return;s.danger=cl(s.danger-18);msg='Охрана проводила вас домой. Дорого, но спокойно.';}else if(choice==='contacts'&&has('contacts')){s.danger=cl(s.danger-25);msg='Связи наверху помогли закрыть вопрос.';}else{let damage=sev==='HIGH'?22:sev==='MEDIUM'?14:7;if(s.pet&&s.pet.care>=40)damage*=.7;if(prof().id==='president')damage*=.75;p.health-=damage;p.mood-=sev==='HIGH'?16:8;p.money=Math.max(0,p.money-base()*(sev==='HIGH'?.5:.15));s.danger=cl(s.danger-12);msg=sev==='HIGH'?'Кризис обошёлся дорого: деньги, здоровье и нервы.':'Неприятности закончились потерей денег и настроения.';if(sev==='HIGH'&&level()>0&&Math.random()<.2){s.progress.level--;s.progress.professionId=CAREERS[1+s.progress.level*3].id;s.progress.reputation=0;s.progress.milestoneIndex=0;msg+=' Вы потеряли одну карьерную ступень, но сохранили активы.';}}
 s.pendingEvent=null;s.status='ACTIVE';addLog(msg);finishCheck();save();render();}
 function finishCheck(){const p=s.player;p.health=cl(p.health);p.mood=cl(p.mood);p.satiety=cl(p.satiety);setStatus();}
-function takeTurn(id){if(!['ACTIVE','SANDBOX'].includes(s.status)||s.pendingEvent)return;const msg=actionEffects(id);if(msg.startsWith('Недостаточно')||msg.startsWith('Не хватает')||msg.startsWith('Нужно ')||msg.startsWith('Это влияние')||msg.startsWith('У вас')){toast(msg);return;}visualAction=id;tab='game';s.turnCount++;s.gameDay=1+Math.floor(s.turnCount/3);s.stats.actions++;passiveTurn();if(dueMaintenance()===0){let cost=maintenanceCost();if(spend(cost)){s.lastMaintenance=s.turnCount;addLog(msg+' Содержание оплачено: '+money(cost)+'.',id);}else{s.debt+=cost;s.lastMaintenance=s.turnCount;addLog(msg+' Не хватило на содержание: долг +'+money(cost)+'.',id);}}else addLog(msg,id);if(s.debt>base())s.danger=cl(s.danger+2);applyThresholds();if(s.status==='ACTIVE')triggerEvent();if(s.status==='ACTIVE'&&level()===6){s.status='VICTORY';s.victoryShown=true;}save();render();setTimeout(()=>{if(visualAction===id){visualAction='idle';const sc=document.getElementById('scene');if(sc)sc.dataset.action='idle';}},1800);}
+function takeTurn(id){if(!['ACTIVE','SANDBOX'].includes(s.status)||s.pendingEvent)return;const msg=actionEffects(id);if(msg.startsWith('Недостаточно')||msg.startsWith('Не хватает')||msg.startsWith('Нужно ')||msg.startsWith('Это влияние')||msg.startsWith('У вас')){toast(msg);return;}beginVisualAction(id);tab='game';s.turnCount++;s.gameDay=1+Math.floor(s.turnCount/3);s.stats.actions++;passiveTurn();if(dueMaintenance()===0){let cost=maintenanceCost();if(spend(cost)){s.lastMaintenance=s.turnCount;addLog(msg+' Содержание оплачено: '+money(cost)+'.',id);}else{s.debt+=cost;s.lastMaintenance=s.turnCount;addLog(msg+' Не хватило на содержание: долг +'+money(cost)+'.',id);}}else addLog(msg,id);if(s.debt>base())s.danger=cl(s.danger+2);applyThresholds();if(s.status==='ACTIVE')triggerEvent();if(s.status==='ACTIVE'&&level()===6){s.status='VICTORY';s.victoryShown=true;}save();render();}
 function buyMilestone(){if(s.status!=='ACTIVE'||s.pendingEvent||s.progress.milestoneIndex>=2||s.progress.reputation<40)return;const cost=1.5*base();if(!spend(cost))return;const item=MILESTONES[level()][s.progress.milestoneIndex];if(has(item.id))return;s.inventory.push(item.id);if(item.id==='passport')s.danger=cl(s.danger-5);if(item.id==='case')s.danger=cl(s.danger-10);s.progress.milestoneIndex++;s.progress.reputation=0;addLog('Получен актив: '+item.name+'. '+item.effect);save();render();}
 function promote(index){if(s.status!=='ACTIVE'||s.pendingEvent||s.progress.milestoneIndex!==2||s.progress.reputation<60||level()>=6||s.debt>base())return;const cost=3*base();if(!spend(cost))return;const nextLevel=level()+1,career=CAREERS[1+(nextLevel-1)*3+index];s.careerHistory.push({level:nextLevel,professionId:career.id});s.progress={level:nextLevel,professionId:career.id,reputation:0,milestoneIndex:0};s.player.mood=cl(s.player.mood+12);s.danger=cl(s.danger-5);addLog('Новая ступень: '+career.name+'. '+career.line);if(nextLevel===6){s.status='VICTORY';s.victoryShown=true;}save();render();}
 function getPet(){if(s.status!=='ACTIVE'||s.pendingEvent||s.pet)return;const cost=base();if(!spend(cost))return;s.pet={care:60};addLog('Вы приютили Шарика. Теперь вы отвечаете не только за себя.');save();render();}
 function applyOffline(){const now=Date.now(),hours=Math.max(0,(now-(s.lastSeenAt||now))/3600000),effective=Math.min(hours,8);if(effective<=.05)return null;const satietyLoss=2*effective*(has('room')?.75:1),moodLoss=1.5*effective*(has('bed')?.75:1);s.player.satiety=cl(s.player.satiety-satietyLoss);s.player.mood=cl(s.player.mood-moodLoss);s.lastSeenAt=now;const summary={hours:Math.round(hours*10)/10,effective:Math.round(effective*10)/10,satiety:Math.round(satietyLoss),mood:Math.round(moodLoss)};return summary;}
 returnSummary=applyOffline();
-function newGame(){s=fresh(s.difficulty);tab='game';confirmReset=false;returnSummary=null;save();render();}
+function newGame(){resetVisualAction();s=fresh(s.difficulty);tab='game';confirmReset=false;returnSummary=null;save();render();}
 function reset(){if(!confirmReset){confirmReset=true;render();return;}newGame();}
 function setDifficulty(d){if(s.turnCount!==0||s.status!=='ACTIVE'){toast('Сложность можно менять только до первого хода или в новой игре.');return;}s.difficulty=d;save();render();}
 function sandbox(){s.status='SANDBOX';s.sandbox=true;s.pendingEvent=null;addLog('Вы завершили путь и продолжили игру в песочнице.');save();render();}
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),2600);}
-const fmtStat=(name,val,color)=>`<div><div class="statline"><span>${name}</span><span>${Math.round(val)}/100</span></div><div class="bar"><i style="width:${cl(val)}%;background:var(--${color})"></i></div></div>`;
-function hero(){const c=prof(),l=level(),coat=['#6b6252','#d97a1f','#2f7d6d','#34405c','#5b3a78','#1c2740','#a3172b'][l],bg=[['#26374c','#9c8063'],['#54738a','#d8b58a'],['#4f9fd8','#ffe0ae'],['#283a6b','#f08a5d'],['#3b1f5c','#e76f8a'],['#06122e','#2d5d9f'],['#4a1608','#ffc94d']][l];return `<svg viewBox="0 0 116 126" role="img" aria-label="${escapeHTML(c.name)}"><defs><linearGradient id="heroSky" x2="0" y2="1"><stop stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="116" height="126" fill="url(#heroSky)"/><path d="M0 103L20 86 36 96 55 80 75 94 94 83 116 98V126H0Z" fill="#29251f" opacity=".55"/><g class="hero-body"><ellipse cx="58" cy="117" rx="30" ry="5" fill="#000" opacity=".3"/><path d="M45 83L40 116M71 83L76 116" stroke="#28232a" stroke-width="9" stroke-linecap="round"/><path d="M39 116h13M65 116h13" stroke="#19140f" stroke-width="6" stroke-linecap="round"/><path d="M37 58Q58 48 79 58L83 91Q58 101 33 91Z" fill="${coat}" stroke="#21180f" stroke-width="2"/><path d="M45 58L58 75 71 58" fill="#f1dfc6" stroke="#21180f" stroke-width="1.5"/><path d="M38 62L27 83M78 62L89 82" stroke="${coat}" stroke-width="8" stroke-linecap="round"/><circle cx="58" cy="38" r="22" fill="#efbd92" stroke="#21180f" stroke-width="2"/><path d="M37 35Q34 12 58 13Q82 13 80 36Q72 24 63 25Q49 32 39 27Z" fill="${l===0?'#4a2c14':l>=5?'#ddd':'#65452c'}"/><ellipse cx="50" cy="39" rx="2.5" ry="3" fill="#21180f"/><ellipse cx="66" cy="39" rx="2.5" ry="3" fill="#21180f"/><path d="M51 49Q58 54 66 49" fill="none" stroke="#8a2b2b" stroke-width="2" stroke-linecap="round"/><path d="M48 19L58 9 69 19" fill="none" stroke="#21180f" stroke-width="2"/>${l===6?'<path d="M37 20L41 5 52 14 58 0 65 14 77 5 80 20Z" fill="#ffd54a" stroke="#8a6500" stroke-width="2"/>':''}</g><rect x="5" y="5" width="27" height="23" rx="7" fill="#f2dfc2" stroke="#2b1d10" stroke-width="1.5"/><text x="18.5" y="22" text-anchor="middle" font-size="15">${c.icon}</text>${s.pet?'<text x="82" y="119" font-size="20">🐕</text>':''}</svg>`;}
-function statusCard(){const p=s.player,c=prof(),a=18+Math.floor(s.turnCount/30),dog=s.pet?`<span class="pill">🐕 Шарик: ${s.pet.care>=40?'ухожен':'голоден'}</span>`:'';return `<section class="card"><div class="hero"><div class="avatar">${hero()}</div><div class="hero-info"><h2>${c.name}</h2><div class="muted">${c.job}</div><div class="pill">Возраст: ${a}</div>${dog}<div class="money">${money(p.money)}</div><small>Базовый доход: ${money(base())}</small></div></div><div class="stats">${fmtStat('❤️ Здоровье',p.health,'red')}${fmtStat('🙂 Настроение',p.mood,'blue')}${fmtStat('🍞 Сытость',p.satiety,'green')}</div><div class="grid2" style="margin-top:8px"><div><small>Репутация</small><b>${s.progress.reputation}</b></div><div><small>День / ход</small><b>${s.gameDay} / ${s.turnCount}</b></div><div><small>Опасность</small><b>${Math.round(s.danger)}/100</b><div class="dangerbar"><i style="width:${s.danger}%"></i></div></div><div><small>Долг</small><b>${money(s.debt)}</b></div></div><small>Пассив: ${c.passive}</small></section>`;}
 function progressCard(){if(level()===6)return `<section class="card"><h2>Вершина мира</h2><p>Ваш путь завершён. Теперь можно посмотреть итог или продолжить без обязательных повышений.</p></section>`;const q=s.progress.milestoneIndex,need=q<2?40:60,cost=q<2?1.5*base():3*base(),title=q<2?MILESTONES[level()][q].name:'Следующая карьерная ступень';return `<section class="card"><h2>Следующая цель</h2><b>${title}</b><p>Репутация: ${s.progress.reputation}/${need}</p><div class="progress"><i style="width:${cl(s.progress.reputation/need*100)}%"></i></div><p>Стоимость: <b>${money(cost)}</b>${s.debt>base()?'<br><small>Повышение временно заблокировано: долг выше одного базового дохода.</small>':''}</p><small>Следующее содержание через ${dueMaintenance()} ход(а): ${money(maintenanceCost())}.</small></section>`;}
 function actionButton(id,title,desc,disabled=false){return `<button ${disabled?'disabled':''} onclick="takeTurn('${id}')"><b>${title}</b><small>${desc}</small></button>`;}
 function uniqueButton(){const id=prof().unique;const data={scavenge:['Порыться в контейнерах','Поиск ресурсов с меньшим риском'],ask_help:['Попросить помощи','Шанс получить пожертвование'],extra_shift:['Взять дополнительный участок','Доход ×1,5, сильнее износ'],perform:['Выступить','Доход и настроение зависят от публики'],rush_order:['Взять срочный заказ','Высокая выплата и риск штрафа'],open_stall:['Открыть новую точку','Вложить 2B, получить доход'],viral_video:['Запустить ролик','Шанс на вирусный рост'],branch:['Открыть филиал','Вложить 2,5B в бизнес'],settle:['Решить вопрос','Деньги, влияние и риск'],concert:['Большой концерт','Доход и репутация'],public_decision:['Принять решение','Потратить деньги, снизить опасность'],drill:['Расширить добычу','Инвестиция с шансом аварии'],gather:['Собрать паству','Репутация и внимание'],decree:['Подписать указ','Укрепить влияние и безопасность'],ai_project:['Запустить проект ИИ','Дорогая инвестиция'],shadow:['Влиять из тени','Снизить последствия, раз в 10 ходов']}[id];return data?actionButton(id,data[0],data[1]):'';}
@@ -278,84 +247,24 @@ function setHeroName(value){s.player.name=String(value||'').replace(/[<>]/g,'').
 function closePanel(){tab='game';render();}
 function actionLabel(id){return ({work:'Работа',food:'Перекус',sleep:'Сон',rest:'Отдых',scavenge:'Поиск еды',heal:'Лечение',study:'Саморазвитие',feedpet:'Покормить Шарика',ask_help:'Просьба о помощи',extra_shift:'Дополнительная смена',perform:'Уличное выступление',rush_order:'Срочный заказ',open_stall:'Новая точка',viral_video:'Съёмка ролика',branch:'Открытие филиала',settle:'Разбор вопроса',concert:'Концерт',public_decision:'Решение',drill:'Расширение добычи',gather:'Собрание',decree:'Указ',ai_project:'Проект ИИ',shadow:'Влияние из тени'})[id]||'Действие';}
 function actionIcon(id){return ({work:'🧹',food:'🥪',sleep:'💤',rest:'🎲',scavenge:'🗑️',heal:'💊',study:'📚',feedpet:'🐕',ask_help:'🫴',extra_shift:'🧹',perform:'🎸',rush_order:'🛵',open_stall:'🌯',viral_video:'📱',branch:'🏪',settle:'🤝',concert:'🎤',public_decision:'🏛️',drill:'🛢️',gather:'📿',decree:'📜',ai_project:'🤖',shadow:'🕶️'})[id]||'✨';}
-let VISUAL_ASSETS=null, VISUAL_LOAD_ERROR='';
-function heroGraphic(action='idle'){
- if(!VISUAL_ASSETS)return `<div class="hero-loading">${VISUAL_LOAD_ERROR||'Готовим персонажа…'}</div>`;
- const gender=s.player.gender==='female'?'female':'male';
- return `<div class="hero-sprite ${gender}" role="img" aria-label="${gender==='female'?'Женский':'Мужской'} персонаж"></div>`;
-}
-function sceneArtwork(){
- return `<div class="scene-art" aria-hidden="true"></div><div class="scene-shade" aria-hidden="true"></div>`;
-}
-async function readSpriteParts(prefix,count){
- const parts=await Promise.all(Array.from({length:count},(_,i)=>{
-  const n=String(i+1).padStart(2,'0');
-  return fetch(`assets/sprites/${prefix}-${n}.txt`,{cache:'force-cache'}).then(r=>{
-   if(!r.ok)throw new Error('Не найден файл '+prefix+'-'+n);
-   return r.text();
-  });
- }));
- return parts.join('');
-}
-async function readActionSheet(gender){
- const path=`assets/action-sheets/${gender}-sheet.avif.b64?v=2.1`;
- const response=await fetch(path,{cache:'no-cache'});
- if(!response.ok)throw new Error('Не найден спрайт-лист '+gender);
- const encoded=(await response.text()).trim();
- if(encoded.length<10000||!/^([A-Za-z0-9+/]+={0,2})$/.test(encoded))throw new Error('Повреждён спрайт-лист '+gender);
- return encoded;
-}
-function spriteObjectUrl(base64,mime='image/avif'){
- const binary=atob(base64),bytes=new Uint8Array(binary.length);
- for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
- return URL.createObjectURL(new Blob([bytes],{type:mime}));
-}
-function preloadImage(url){
- return new Promise((resolve,reject)=>{
-  const img=new Image();
-  img.onload=()=>resolve(url);
-  img.onerror=()=>reject(new Error('Не удалось декодировать графику'));
-  img.src=url;
- });
-}
-async function loadVisualAssets(){
- try{
-  const [male,female,street]=await Promise.all([
-   readActionSheet('male'),readActionSheet('female'),readSpriteParts('street',2)
-  ]);
-  const urls={
-   male:spriteObjectUrl(male),
-   female:spriteObjectUrl(female),
-   street:spriteObjectUrl(street)
-  };
-  await Promise.all(Object.values(urls).map(preloadImage));
-  document.documentElement.style.setProperty('--hero-male-image',`url("${urls.male}")`);
-  document.documentElement.style.setProperty('--hero-female-image',`url("${urls.female}")`);
-  document.documentElement.style.setProperty('--street-scene-image',`url("${urls.street}")`);
-  VISUAL_ASSETS=urls;
-  VISUAL_LOAD_ERROR='';
-  render();
- }catch(err){
-  VISUAL_LOAD_ERROR='Не удалось загрузить игровую графику. Обнови приложение.';
-  console.error('Visual asset load failed:',err);
-  render();
- }
-}
-
-function heroCreation(){return `<div class="hero-create"><section class="hero-create-card"><h1>ДНЕВНИКИ БОМЖА</h1><p>Создай своего героя</p><div class="gender-choice"><button class="${s.player.gender==='male'?'selected':''}" onclick="chooseGender('male')"><span class="gender-avatar">🧔🏻</span>Мужчина</button><button class="${s.player.gender==='female'?'selected':''}" onclick="chooseGender('female')"><span class="gender-avatar">👩🏻</span>Женщина</button></div><input id="hero-name" maxlength="18" placeholder="Имя персонажа" value="${escapeHTML(s.player.name||'')}"><button class="start-hero" onclick="createHero()">НАЧАТЬ ИГРУ</button></section></div>`;}
+let VISUAL_ASSETS=null,VISUAL_LOAD_ERROR='';
+function heroGraphic(){if(!VISUAL_ASSETS)return `<div class="hero-loading">${VISUAL_LOAD_ERROR||'Готовим персонажа…'}</div>`;const gender=s.player.gender==='female'?'female':'male';return `<canvas class="hero-canvas" id="hero-canvas" data-gender="${gender}" role="img" aria-label="${gender==='female'?'Женский':'Мужской'} персонаж"></canvas>`;}
+function sceneArtwork(){return '<div class="scene-art" aria-hidden="true"></div><div class="scene-shade" aria-hidden="true"></div>';}
+async function loadVisualAssets(){try{VISUAL_ASSETS=await BomzhArt.load();VISUAL_LOAD_ERROR='';render();}catch(err){VISUAL_LOAD_ERROR='Не удалось загрузить игровую графику. Обнови приложение.';console.error('Visual asset load failed:',err);render();}}
+function heroCreation(){return `<div class="hero-create"><section class="hero-create-card"><h1>ДНЕВНИКИ БОМЖА</h1><p>Создай своего героя</p><div class="gender-choice"><button class="${s.player.gender==='male'?'selected':''}" onclick="chooseGender('male')"><img class="gender-avatar" src="assets/visual/male-idle.webp?v=3" alt="">Мужчина</button><button class="${s.player.gender==='female'?'selected':''}" onclick="chooseGender('female')"><img class="gender-avatar" src="assets/visual/female-idle.webp?v=3" alt="">Женщина</button></div><input id="hero-name" maxlength="18" placeholder="Имя персонажа" value="${escapeHTML(s.player.name||'')}"><button class="start-hero" onclick="createHero()">НАЧАТЬ ИГРУ</button></section></div>`;}
 function chooseGender(g){s.player.gender=g;render();}
 function createHero(){const input=document.getElementById('hero-name');s.player.name=(input?.value||'').trim().slice(0,18)||(s.player.gender==='female'?'Героиня':'Герой');s.heroCreated=true;addLog('История '+s.player.name+' начинается.');save();render();}
 function compactStat(label,value,color,icon){return `<div class="stat"><div class="stat-head"><span>${icon} ${label}</span><span>${Math.round(value)}</span></div><div class="stat-bar"><div class="stat-fill" style="width:${cl(value)}%;background:${color}"></div></div></div>`;}
 function mainGame(){const p=s.player,c=prof(),latest=s.log[0],active=visualAction!=='idle'?visualAction:(latest?.action||'idle');const activityTitle=active==='idle'?(latest?'Последнее событие':'Первый день'):actionLabel(active);const activityText=latest?.text||'Улица шумит. Решай, как прожить этот день.';const sick=p.health<=25;const status=sick?'Плохо себя чувствует':s.pendingEvent?'Срочное событие':s.pet?'С Шариком': 'На улице';const btn=(id,title,icon,sub,disabled=false)=>`<button class="act-btn" ${disabled?'disabled':''} onclick="takeTurn('${id}')"><span class="act-icon">${icon}</span><span>${title}</span><small>${sub}</small></button>`;const foodCost=.5*base()*(c.food||1),restCost=.25*base(),healCost=.6*base();return `
 <div class="game-shell">
- <div class="topline"><span>👑 ДНЕВНИКИ БОМЖА</span><small>V2.0 · ${s.gameDay} ДЕНЬ</small></div>
+ <div class="topline"><span>👑 ДНЕВНИКИ БОМЖА</span><small>V3.0 · ${s.gameDay} ДЕНЬ</small></div>
  <section class="hud">
   <div class="hud-top"><input class="name-input" maxlength="18" placeholder="Имя героя" aria-label="Имя героя" value="${escapeHTML(p.name||'')}" onchange="setHeroName(this.value)"><div class="cash">${money(p.money)}</div></div>
   <div class="hud-meta"><span class="tag">${c.icon} ${c.name}</span><span class="tag">⭐ ${s.progress.reputation} реп.</span><span class="tag">☠️ ${Math.round(s.danger)} риск</span>${s.debt>0?`<span class="tag">Долг ${money(s.debt)}</span>`:''}</div>
   <div class="stats">${compactStat('Здоровье',p.health,'#d95343','❤️')}${compactStat('Настроение',p.mood,'#5798d2','🙂')}${compactStat('Сытость',p.satiety,'#76a94d','🍞')}</div>
  </section>
- <section class="scene" id="scene" data-action="${active}" data-sick="${sick?'true':'false'}">
-  ${sceneArtwork()}${heroGraphic(active)}<div class="sick-glow"></div><div class="sick-face">🤢</div>
+ <section class="scene" id="scene" data-action="${visualAction}" data-sick="${sick?'true':'false'}">
+  ${sceneArtwork()}${heroGraphic()}<div class="sick-glow"></div><div class="sick-face">🤢</div>
   <div class="activity"><span class="activity-icon">${actionIcon(active)}</span><div class="activity-copy"><b>${escapeHTML(activityTitle)}</b><span>${escapeHTML(activityText)}</span></div></div>
   <div class="scene-status">${status} · ход ${s.turnCount}</div>
  </section>
@@ -378,7 +287,7 @@ function mainGame(){const p=s.player,c=prof(),latest=s.log[0],active=visualActio
  </nav>
 </div>`;}
 function panelContent(){if(tab==='career')return `${progressCard()}${progression()}${uniqueButton()?'<section class="card"><h2>Особое действие профессии</h2>'+uniqueButton()+'</section>':''}${petCard()}`;if(tab==='diary')return diary();if(tab==='rules')return rules();if(tab==='settings')return settings();return '';}
-function render(){const app=document.getElementById('app');if(!s.heroCreated){app.innerHTML=heroCreation();return;}let out=mainGame();if(tab!=='game'){const title=({career:'Развитие героя',diary:'Дневник героя',rules:'Правила игры',settings:'Настройки'})[tab]||'Меню';out+=`<div class="sheet-wrap" onclick="closePanel()"><section class="sheet" onclick="event.stopPropagation()"><div class="sheet-head"><h2>${title}</h2><button class="close-btn" onclick="closePanel()">✕</button></div>${panelContent()}</section></div>`;}if(s.pendingEvent){out+=`<div class="event-wrap"><section class="sheet">${eventCard()}</section></div>`;}if(s.status==='GAME_OVER')out+=gameOver();if(s.status==='VICTORY')out+=victory();if(returnSummary)out+=offlineModal();app.innerHTML=out;const sc=document.getElementById('scene');if(sc)sc.dataset.action=visualAction;}
+function render(){const app=document.getElementById('app');if(!s.heroCreated){app.innerHTML=heroCreation();return;}let out=mainGame();if(tab!=='game'){const title=({career:'Развитие героя',diary:'Дневник героя',rules:'Правила игры',settings:'Настройки'})[tab]||'Меню';out+=`<div class="sheet-wrap" onclick="closePanel()"><section class="sheet" onclick="event.stopPropagation()"><div class="sheet-head"><h2>${title}</h2><button class="close-btn" onclick="closePanel()">✕</button></div>${panelContent()}</section></div>`;}if(s.pendingEvent){out+=`<div class="event-wrap"><section class="sheet">${eventCard()}</section></div>`;}if(s.status==='GAME_OVER')out+=gameOver();if(s.status==='VICTORY')out+=victory();if(returnSummary)out+=offlineModal();app.innerHTML=out;const sc=document.getElementById('scene');if(sc)sc.dataset.action=visualAction;const cv=document.getElementById('hero-canvas');if(cv&&VISUAL_ASSETS)BomzhArt.mount(cv,VISUAL_ASSETS,s.player.gender,visualAction,visualAction==='idle'?0:performance.now()-visualActionAt);}
 window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(!document.hidden){const x=applyOffline();if(x)returnSummary=x;save();render();}});window.addEventListener('storage',e=>{if(e.key===SAVE_KEY)toast('Сохранение изменено в другой вкладке. Перезагрузите игру, чтобы синхронизировать.');});
 render();save();loadVisualAssets();
 </script></body></html>
