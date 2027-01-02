@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b98d5c">
-<title>Дневники бомжа · V3.0</title>
+<title>Дневники бомжа · V3.2</title>
 <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#2e1c10;--paper:#fff1d9;--gold:#ffc84e;--red:#e65a48;--blue:#5e9fd7;--green:#76ad55;--muted:#6e5035}
@@ -121,7 +121,7 @@ body{font:500 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sa
 @media(max-height:700px){.gender-choice .gender-avatar{height:92px}}
 </style>
 </head>
-<body><main id="screen"><div id="app"></div></main><script src="assets/visual-engine.js?v=3.1"></script><script>
+<body><main id="screen"><div id="app"></div></main><script src="assets/visual-engine.js?v=4"></script><script>
 'use strict';
 let visualAction='idle',visualActionAt=0,visualToken=0,visualTimer=null;
 function beginVisualAction(id){clearTimeout(visualTimer);visualAction=id;visualActionAt=performance.now();const token=++visualToken;visualTimer=setTimeout(()=>{if(token!==visualToken)return;visualAction='idle';const sc=document.getElementById('scene');if(sc)sc.dataset.action='idle';},BomzhArt.duration(id)||2300);}
@@ -257,7 +257,7 @@ function createHero(){const input=document.getElementById('hero-name');s.player.
 function compactStat(label,value,color,icon){return `<div class="stat"><div class="stat-head"><span>${icon} ${label}</span><span>${Math.round(value)}</span></div><div class="stat-bar"><div class="stat-fill" style="width:${cl(value)}%;background:${color}"></div></div></div>`;}
 function mainGame(){const p=s.player,c=prof(),latest=s.log[0],active=visualAction!=='idle'?visualAction:(latest?.action||'idle');const activityTitle=active==='idle'?(latest?'Последнее событие':'Первый день'):actionLabel(active);const activityText=latest?.text||'Улица шумит. Решай, как прожить этот день.';const sick=p.health<=25;const status=sick?'Плохо себя чувствует':s.pendingEvent?'Срочное событие':s.pet?'С Шариком': 'На улице';const btn=(id,title,icon,sub,disabled=false)=>`<button class="act-btn" ${disabled?'disabled':''} onclick="takeTurn('${id}')"><span class="act-icon">${icon}</span><span>${title}</span><small>${sub}</small></button>`;const foodCost=.5*base()*(c.food||1),restCost=.25*base(),healCost=.6*base();return `
 <div class="game-shell">
- <div class="topline"><span>👑 ДНЕВНИКИ БОМЖА</span><small>V3.0 · ${s.gameDay} ДЕНЬ</small></div>
+ <div class="topline"><span>👑 ДНЕВНИКИ БОМЖА</span><small>V3.2 · ${s.gameDay} ДЕНЬ</small></div>
  <section class="hud">
   <div class="hud-top"><input class="name-input" maxlength="18" placeholder="Имя героя" aria-label="Имя героя" value="${escapeHTML(p.name||'')}" onchange="setHeroName(this.value)"><div class="cash">${money(p.money)}</div></div>
   <div class="hud-meta"><span class="tag">${c.icon} ${c.name}</span><span class="tag">⭐ ${s.progress.reputation} реп.</span><span class="tag">☠️ ${Math.round(s.danger)} риск</span>${s.debt>0?`<span class="tag">Долг ${money(s.debt)}</span>`:''}</div>
